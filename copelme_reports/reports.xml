@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8" ?>
+    <odoo>
+        <!-- PDF REPORTS : paperformat -->
+        <record id="report_qweb_paperformat" model="report.paperformat">
+            <field name="name">Report qweb paperformat</field>
+            <field name="default" eval="True" />
+            <field name="format">custom</field>
+            <field name="page_height">297</field>
+            <field name="page_width">210</field>
+            <field name="orientation">Portrait</field>
+            <field name="margin_top">5</field>
+            <field name="margin_bottom">8</field>
+            <field name="margin_left">5</field>
+            <field name="margin_right">5</field>
+            <field name="header_line" eval="False" />
+            <field name="header_spacing">5</field>
+            <field name="dpi">110</field>
+        </record>
+
+         <!-- Bank Account Balances Reports -->
+        <record id="action_report_bank_account_balances" model="ir.actions.report">
+            <field name="name">Bank Account Balances</field>
+            <field name="model">bank.account.balances.report.w</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">copelme_reports.bank_account_balances</field>
+            <field name="report_file">copelme_reports.bank_account_balances</field>
+            <field name="paperformat_id" ref="report_qweb_paperformat"/>
+            <field name="print_report_name">'bank_account_balances_' + (object.date_from or '') + '_' + (object.date_to or '') + '.pdf'</field>
+            <field name="binding_type">report</field>
+        </record>
+        <record id="action_report_bank_account_balances_html" model="ir.actions.report">
+            <field name="name">Bank Account Balances</field>
+            <field name="model">bank.account.balances.report.w</field>
+            <field name="report_type">qweb-html</field>
+            <field name="report_name">copelme_reports.bank_account_balances</field>
+            <field name="report_file">copelme_reports.bank_account_balances</field>
+            <field name="print_report_name">'bank_account_balances_' + (object.date_from or '') + '_' + (object.date_to or '') + '.html'</field>
+            <field name="binding_type">report</field>
+        </record>
+
+        <record id="action_report_bank_account_balances_xlsx" model="ir.actions.report">
+            <field name="name">Bank Account Balances</field>
+            <field name="model">bank.account.balances.report.w</field>
+            <field name="report_type">xlsx</field>
+            <field name="report_name">copelme_reports.bank_account_balances_xlsx</field>
+            <field name="report_file">copelme_reports.bank_account_balances_xlsx</field>
+            <field name="print_report_name">'bank_account_balances_' + (object.date_from or '') + '_' + (object.date_to or '') + '.xlsx'</field>
+            <field name="binding_type">report</field>
+        </record>
+
+        <record id="action_report_general_ledger_copelme" model="ir.actions.report">
+            <field name="name">Libro Mayor Copelme</field>
+            <field name="model">general.ledger.copelme.report.w</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">copelme_reports.general_ledger_copelme</field>
+            <field name="report_file">copelme_reports.general_ledger_copelme</field>
+            <field name="paperformat_id" ref="report_qweb_paperformat"/>
+            <field name="print_report_name">'libro_mayor_' + (object.date_from or '') + '_' + (object.date_to or '') + '.pdf'</field>
+            <field name="binding_type">report</field>
+        </record>
+
+        <!-- Reporte HTML -->
+        <record id="action_report_general_ledger_copelme_html" model="ir.actions.report">
+            <field name="name">Libro Mayor Copelme</field>
+            <field name="model">general.ledger.copelme.report.w</field>
+            <field name="report_type">qweb-html</field>
+            <field name="report_name">copelme_reports.general_ledger_copelme</field>
+            <field name="report_file">copelme_reports.general_ledger_copelme</field>
+            <field name="print_report_name">'libro_mayor_' + (object.date_from or '') + '_' + (object.date_to or '') + '.html'</field>
+            <field name="binding_type">report</field>
+        </record>
+
+        <!-- Reporte XLSX -->
+        <record id="action_report_general_ledger_copelme_xlsx" model="ir.actions.report">
+            <field name="name">Libro Mayor Copelme</field>
+            <field name="model">general.ledger.copelme.report.w</field>
+            <field name="report_type">xlsx</field>
+            <field name="report_name">copelme_reports.general_ledger_copelme_xlsx</field>
+            <field name="report_file">copelme_reports.general_ledger_copelme_xlsx</field>
+            <field name="print_report_name">'libro_mayor_' + (object.date_from or '') + '_' + (object.date_to or '') + '.xlsx'</field>
+            <field name="binding_type">report</field>
+        </record>
+
+          <!-- Trial Balance -->
+        <record id="action_report_trial_copelme_balance_qweb" model="ir.actions.report">
+            <field name="name">Trial Balance</field>
+            <field name="model">trial.balance.copelme.report.wizard</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">copelme_reports.balance_copelme_sheet</field>
+            <field name="report_file">copelme_reports.balance_copelme_sheet</field>
+            <field name="paperformat_id" ref="report_qweb_paperformat" />
+        </record>
+        <record id="action_report_trial_balance_html" model="ir.actions.report">
+            <field name="name">Trial Balance</field>
+            <field name="model">trial.balance.copelme.report.wizard</field>
+            <field name="report_type">qweb-html</field>
+            <field name="report_name">copelme_reports.trial_balance</field>
+            <field name="report_file">copelme_reports.trial_balance</field>
+        </record>
+        <!-- Reporte HTML -->
+        <record id="action_report_trial_balance_html" model="ir.actions.report">
+            <field name="name">Trial Balance</field>
+            <field name="model">trial.balance.copelme.report.wizard</field>
+            <field name="report_type">qweb-html</field>
+            <field name="report_name">copelme_reports.balance_copelme_sheet</field>
+            <field name="report_file">copelme_reports.balance_copelme_sheet</field>
+            <field name="print_report_name">'trial_balance_' + (object.date_from or '') + '_' + (object.date_to or '') + '.html'</field>
+            <field name="binding_type">report</field>
+        </record>
+
+        <!-- Reporte XLSX para Trial Balance -->
+        <record id="action_report_trial_balance_xlsx" model="ir.actions.report">
+        <field name="name">Trial Balance</field>
+        <field name="model">trial.balance.copelme.report.wizard</field>
+        <field name="report_type">xlsx</field>
+        <field name="report_name">copelme_reports.report_trial_balance_xlsx</field>
+        <field name="report_file">copelme_reports.report_trial_balance_xlsx</field>
+        <field name="print_report_name">'trial_balance_' + (object.date_from or '') + '_' + (object.date_to or '') + '.xlsx'</field>
+        <field name="binding_type">report</field>
+    </record>
+    </odoo>

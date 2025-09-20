@@ -1,0 +1,308 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <template id="balance_copelme_sheet">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="copelme_reports.internal_layout">
+                    <t t-call="copelme_reports.report_balance_copelme_sheet_base" />
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_balance_copelme_sheet_base">
+        <style>
+            /* Estilos generales */
+            .page {
+                font-family: 'Helvetica Neue', Arial, sans-serif;
+                color: #333;
+            }
+            .header-date {
+                text-align: right;
+                margin-bottom: 0.5rem;
+            }
+            .date-text {
+                font-size: 0.9rem;
+                font-weight: 500;
+            }
+            .report-header {
+                display: flex;
+                justify-content: space-between;
+                margin-bottom: 1rem;
+                border-bottom: 1px solid #e0e0e0;
+                padding-bottom: 0.5rem;
+            }
+            .company-info {
+                flex: 1;
+            }
+            .company-name {
+                font-size: 0.9rem;
+                font-weight: 500;
+                margin-bottom: 0.25rem;
+            }
+            .report-title {
+                flex: 2;
+                text-align: center;
+            }
+            .title-text {
+                font-size: 1.3rem;
+                font-weight: 600;
+                margin: 0 0 0.25rem 0;
+                color: #333;
+                text-transform: uppercase;
+            }
+            .period-info {
+                font-size: 0.85rem;
+                color: #666;
+            }
+
+            /* Estilos de tablas */
+            .balance-table {
+                width: 100%;
+                border-collapse: collapse;
+                font-size: 0.85rem;
+                margin-top: 1rem;
+            }
+            .table-header {
+                background-color: #f5f5f5;
+                border-bottom: 2px solid #ddd;
+            }
+            .table-cell {
+                padding: 0.5rem;
+                text-align: left;
+            }
+            .table-cell-right {
+                padding: 0.5rem;
+                text-align: right;
+            }
+            .table-cell-center {
+                padding: 0.5rem;
+                text-align: center;
+            }
+            .table-row {
+                border-bottom: 1px solid #eee;
+            }
+            .group-row {
+                font-weight: bold;
+                color: #1a5276;
+            }
+            .account-row {
+                padding-left: 15px;
+            }
+            .total-row {
+                background-color: #f5f5f5;
+                font-weight: 500;
+                border-top: 1px solid #ddd;
+            }
+            .account-header {
+                background-color: #f5f5f5;
+                padding: 0.75rem;
+                border-radius: 4px 4px 0 0;
+                border-bottom: 1px solid #ddd;
+            }
+            .account-title {
+                font-size: 1rem;
+                font-weight: 500;
+                margin: 0;
+                color: #444;
+            }
+        </style>
+
+        <t t-set="show_partner_details" t-value="show_partner_details" />
+        <t t-set="foreign_currency" t-value="foreign_currency" />
+        <t t-set="title">BALANCE DE COMPROBACION DE SUMAS Y SALDOS</t>
+
+        <div class="page">
+            <!-- Fecha actual en la parte superior -->
+            <div class="header-date">
+                <span class="date-text">
+                    <span t-esc="datetime.datetime.now().strftime('%d/%m/%y')"/>
+                </span>
+            </div>
+
+            <!-- Encabezado del reporte -->
+            <div class="report-header">
+                <div class="company-info">
+                    <div class="company-name">
+                        <span t-esc="company_name"/>
+                        <span t-if="res_company.vat"> | NIT: <span t-esc="res_company.vat"/></span>
+                    </div>
+                </div>
+                <div class="report-title">
+                    <h1 class="title-text">
+                        <span t-esc="title"/>
+                    </h1>
+                    <div class="period-info">
+                        <span>Perí: <span t-esc="date_from"/> - <span t-esc="date_to"/> |
+                        Cuen: <span t-esc="account_code_from"/> - <span t-esc="account_code_to"/></span>
+                    </div>
+                </div>
+                <div style="flex: 1;"></div>
+            </div>
+
+            <!-- Tabla principal -->
+            <t t-if="not show_partner_details">
+    <table class="balance-table">
+        <thead>
+            <tr class="table-header">
+                <th class="table-cell" style="width: 10%;">Cuenta</th>
+                <th class="table-cell" style="width: 28%;">Descripción</th>
+                <th class="table-cell-right" style="width: 12%;">Saldo Inicial Bs</th>
+                <th class="table-cell-right" style="width: 12%;">Débito Bs</th>
+                <th class="table-cell-right" style="width: 12%;">Crédito Bs</th>
+                <th class="table-cell-right" style="width: 12%;">Saldo Final Bs</th>
+                <t t-if="foreign_currency">
+                    <th class="table-cell-center" style="width: 5%;">Mon.</th>
+                    <th class="table-cell-right" style="width: 12%;">Saldo Inic. Mon.</th>
+                    <th class="table-cell-right" style="width: 12%;">Saldo Final Mon.</th>
+                </t>
+            </tr>
+        </thead>
+        <tbody>
+            <t t-foreach="trial_balance" t-as="balance">
+                <tr t-att-class="'table-row ' + ('group-row' if balance['type'] == 'group_type' else 'account-row')">
+                    <td class="table-cell">
+                        <span t-esc="balance['code']"/>
+                    </td>
+                    <td class="table-cell">
+                        <span t-esc="balance['name']"/>
+                    </td>
+                    <td class="table-cell-right">
+                        <span t-esc="'{:,.2f}'.format(balance['initial_balance'])"/>
+                    </td>
+                    <td class="table-cell-right">
+                        <span t-esc="'{:,.2f}'.format(balance['debit'])"/>
+                    </td>
+                    <td class="table-cell-right">
+                        <span t-esc="'{:,.2f}'.format(balance['credit'])"/>
+                    </td>
+                    <td class="table-cell-right">
+                        <span t-esc="'{:,.2f}'.format(balance['ending_balance'])"/>
+                    </td>
+                    <t t-if="foreign_currency">
+                        <td class="table-cell-center">
+                            <span t-esc="balance.get('currency_name', '')"/>
+                        </td>
+                        <td class="table-cell-right">
+                            <span t-if="balance.get('initial_currency_balance')"
+                                  t-esc="'{:,.2f}'.format(balance['initial_currency_balance'])"/>
+                        </td>
+                        <td class="table-cell-right">
+                            <span t-if="balance.get('ending_currency_balance')"
+                                  t-esc="'{:,.2f}'.format(balance['ending_currency_balance'])"/>
+                        </td>
+                    </t>
+                </tr>
+            </t>
+
+           <!-- Fila de totales -->
+        <!-- Fila de totales -->
+<tr class="total-row">
+    <td class="table-cell" colspan="2">TOTAL GENERAL</td>
+    <td class="table-cell-right">
+        <span t-esc="format_currency(sum(float(balance.get('initial_balance', 0)) for balance in trial_balance))"/>
+    </td>
+    <td class="table-cell-right">
+        <span t-esc="format_currency(sum(float(balance.get('debit', 0)) for balance in trial_balance))"/>
+    </td>
+    <td class="table-cell-right">
+        <span t-esc="format_currency(sum(float(balance.get('credit', 0)) for balance in trial_balance))"/>
+    </td>
+    <td class="table-cell-right">
+        <span t-esc="format_currency(sum(float(balance.get('ending_balance', 0)) for balance in trial_balance))"/>
+    </td>
+    <t t-if="foreign_currency">
+        <td class="table-cell-center"></td>
+        <td class="table-cell-right">
+            <span t-esc="format_currency(sum(float(balance.get('initial_currency_balance', 0)) for balance in trial_balance))"/>
+        </td>
+        <td class="table-cell-right">
+            <span t-esc="format_currency(sum(float(balance.get('ending_currency_balance', 0)) for balance in trial_balance))"/>
+        </td>
+    </t>
+</tr>
+        </tbody>
+    </table>
+</t>
+
+            <t t-if="show_partner_details">
+                <t t-foreach="total_amount.keys()" t-as="account_id">
+                    <div style="page-break-inside: avoid; margin-bottom: 2rem;">
+                        <div class="account-header">
+                            <h3 class="account-title">
+                                <span t-esc="accounts_data[account_id]['code']"/> - <span t-esc="accounts_data[account_id]['name']"/>
+                            </h3>
+                        </div>
+                        <table class="balance-table">
+                            <thead>
+                                <tr class="table-header">
+                                    <th class="table-cell" style="width: 30%;">Partner</th>
+                                    <th class="table-cell-right" style="width: 10%;">Saldo Inicial</th>
+                                    <th class="table-cell-right" style="width: 10%;">Débito</th>
+                                    <th class="table-cell-right" style="width: 10%;">Crédito</th>
+                                    <th class="table-cell-right" style="width: 10%;">Saldo Final</th>
+                                    <t t-if="foreign_currency">
+                                        <th class="table-cell-center" style="width: 5%;">Mon.</th>
+                                        <th class="table-cell-right" style="width: 10%;">Saldo Final Mon.</th>
+                                    </t>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="total_amount[account_id].keys()" t-as="partner_id">
+                                    <t t-if="isinstance(partner_id, int)">
+                                        <tr class="table-row">
+                                            <td class="table-cell">
+                                                <span t-esc="partners_data[partner_id]['name']"/>
+                                            </td>
+                                            <td class="table-cell-right">
+                                                <span t-esc="'{:,.2f}'.format(total_amount[account_id][partner_id]['initial_balance'])"/>
+                                            </td>
+                                            <td class="table-cell-right">
+                                                <span t-esc="'{:,.2f}'.format(total_amount[account_id][partner_id]['debit'])"/>
+                                            </td>
+                                            <td class="table-cell-right">
+                                                <span t-esc="'{:,.2f}'.format(total_amount[account_id][partner_id]['credit'])"/>
+                                            </td>
+                                            <td class="table-cell-right">
+                                                <span t-esc="'{:,.2f}'.format(total_amount[account_id][partner_id]['ending_balance'])"/>
+                                            </td>
+                                            <t t-if="foreign_currency">
+                                                <td class="table-cell-center">
+                                                    <span t-esc="total_amount[account_id]['currency_name']"/>
+                                                </td>
+                                                <td class="table-cell-right">
+                                                    <span t-esc="'{:,.2f}'.format(total_amount[account_id][partner_id]['ending_currency_balance'])"/>
+                                                </td>
+                                            </t>
+                                        </tr>
+                                    </t>
+                                </t>
+                                <tr class="total-row">
+                                    <td class="table-cell">Total</td>
+                                    <td class="table-cell-right">
+                                        <span t-esc="'{:,.2f}'.format(total_amount[account_id]['initial_balance'])"/>
+                                    </td>
+                                    <td class="table-cell-right">
+                                        <span t-esc="'{:,.2f}'.format(total_amount[account_id]['debit'])"/>
+                                    </td>
+                                    <td class="table-cell-right">
+                                        <span t-esc="'{:,.2f}'.format(total_amount[account_id]['credit'])"/>
+                                    </td>
+                                    <td class="table-cell-right">
+                                        <span t-esc="'{:,.2f}'.format(total_amount[account_id]['ending_balance'])"/>
+                                    </td>
+                                    <t t-if="foreign_currency">
+                                        <td></td>
+                                        <td class="table-cell-right">
+                                            <span t-esc="'{:,.2f}'.format(total_amount[account_id]['ending_currency_balance'])"/>
+                                        </td>
+                                    </t>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </div>
+    </template>
+</odoo>

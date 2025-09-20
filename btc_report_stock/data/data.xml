@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="rp_btc_report_stock_product_format" model="report.paperformat" >
+            <field name="name">Stock Product Valuation Report</field>
+            <!--<field name="format">A4</field>
+            <field name="orientation">Landscape</field>-->
+            <field name="format">Letter</field>
+            <field name="orientation">Portrait</field>
+            <field name="margin_top" eval="40"/>
+            <field name="margin_bottom" eval="20"/>
+            <field name="margin_left" eval="7"/>
+            <field name="margin_right" eval="7"/>
+            <field name="header_line" eval="False"/>
+            <field name="header_spacing" eval="35"/>
+            <field name="dpi" eval="90"/>
+        </record>
+    </data>
+</odoo>

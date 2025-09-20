@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<odoo>
+
+		<record model="ir.ui.view" id="wizard_stock_valuation_rp_form_view">
+			<field name="name">wizard.stock.valuation.rp.form</field>
+			<field name="model">wizard.stock.valuation.rp</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="wizard Stock Valuation Report">
+					<sheet>
+						<group>
+							<field name="start_date" invisible="1"/>
+							<field name="end_date" invisible="1"/>
+							<field name="to_date" required="True"/>
+							<field name="product_brand_id" widget="many2one" options="{'no_create': True, 'no_open': True}"/>
+							<field name="product_ids" widget="many2many_tags" options="{'no_create': True}" domain="[('type','=','product')]"/>
+							<field name="show_forecast"/>
+						</group>
+						<footer>
+							<button name="generate_report" string="Print Pdf"
+								type="object" class="btn-primary" />
+							or
+							<button name="generate_report_xlsx" string="Print Excel"
+                        		type="object" class="oe_highlight"
+                        		context="{'excel_report':1}"/>
+							<!--<button name="generate_report" string="Print Excel"
+									type="object" class="oe_highlight"
+									context="{'excel_report':1}"/>-->
+							or
+							<button class="btn-secondary" special="cancel" string="Cancel" />
+						</footer>
+					</sheet>
+				</form>
+			</field>
+		</record>
+
+		<record model="ir.actions.act_window" id="act_wizard_stock_valuation_rp">
+			<field name="name">Stock Valuation Report</field>
+            <field name="res_model">wizard.stock.valuation.rp</field>
+			<field name="view_mode">form</field>
+			<field name="target">new</field>
+		</record>
+
+		<report
+        id="report_valuation_xlsx"
+        model="wizard.stock.valuation.rp"
+        string="Stock Valuation Report"
+        report_type="xlsx"
+        name="btc_report_stock.report_valuation_xlsx.xlsx" 
+        file="btc_report_stock.report_valuation_xlsx.xlsx"
+        attachment_use="False" />
+
+		<menuitem id="menu_wizard_stock_valuation_rp"
+			name="Report Stock Valuation"
+				  parent="stock.menu_warehouse_report"
+				  groups="base.group_user"
+					action="act_wizard_stock_valuation_rp"
+				  sequence="201"/>
+
+
+</odoo>

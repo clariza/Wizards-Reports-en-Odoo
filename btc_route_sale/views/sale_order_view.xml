@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+        <record id="ks_discount_sale_order_form_inherited_v2" model="ir.ui.view">
+            <field name="name">btc.route.sale_order.form.inherited</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="btc_sale_management.view_order_form_btc"/>
+            <field name="arch" type="xml">
+                <xpath expr="//sheet/group[@name='sale_header']/group[@name='partner_details']" position="inside">
+                     <field name="is_referred" invisble="1"/>
+                    <field name="referred_id" attrs="{'invisible':[('is_referred', '!=', True)]}"/>
+                </xpath>
+            </field>
+        </record>
+
+</odoo>

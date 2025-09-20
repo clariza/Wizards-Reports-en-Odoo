@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="res_config_settings_view_form_check_report_cobrar" model="ir.ui.view">
+            <field name="name">res.config.settings.view.form.check.report.cobrar</field>
+            <field name="model">res.config.settings</field>
+            <field name="inherit_id" ref="l10n_bo_btc_facturacion.res_config_settings_view_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[@id='bolivian_accounting']" position="after">
+                    <h2>Configuracion para el reporte cuentas por cobrar</h2>
+                    <div class="row mt16 o_settings_container">
+                        <div class="col-12 col-lg-6 o_setting_box" title="Active Check">
+                            <div class="o_setting_left_pane">
+                                 <field name="btc_check_report_cobrar"/>
+
+                            </div>
+                            <div class="o_setting_right_pane">
+                                <label for="btc_check_report_cobrar"/>
+                                <div class="text-muted">
+                                    Ocultar campos dias y zona
+                                </div>
+                            </div>
+                            <!-- <div class="o_setting_right_pane">
+                                <label for="auto_invoice_siat"/>
+                                <div class="text-muted">
+                                    Direct generation of Electronic/Computerized FacturaTech Invoices API
+                                </div>
+                                <field name="auto_invoice_siat_ft"/>
+                            </div> -->
+                        </div>
+                    </div>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

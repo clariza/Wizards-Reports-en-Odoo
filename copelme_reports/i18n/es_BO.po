@@ -1,0 +1,886 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* copelme_reports
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 16.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-05-08 23:55+0000\n"
+"PO-Revision-Date: 2025-05-08 20:00-0400\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Poedit 3.6\n"
+
+#. module: copelme_reports
+#: model:ir.actions.report,print_report_name:copelme_reports.action_report_bank_account_balances_html
+msgid ""
+"'bank_account_balances_' + (object.date_from or '') + '_' + (object.date_to "
+"or '') + '.html'"
+msgstr ""
+
+#. module: copelme_reports
+#: model:ir.actions.report,print_report_name:copelme_reports.action_report_bank_account_balances
+msgid ""
+"'bank_account_balances_' + (object.date_from or '') + '_' + (object.date_to "
+"or '') + '.pdf'"
+msgstr ""
+
+#. module: copelme_reports
+#: model:ir.actions.report,print_report_name:copelme_reports.action_report_bank_account_balances_xlsx
+msgid ""
+"'bank_account_balances_' + (object.date_from or '') + '_' + (object.date_to "
+"or '') + '.xlsx'"
+msgstr ""
+
+#. module: copelme_reports
+#: model:ir.actions.report,print_report_name:copelme_reports.action_report_bank_movement_detail_html
+msgid ""
+"'bank_movement_detail_' + (object.date_from or '') + '_' + (object.date_to "
+"or '') + '.html'"
+msgstr ""
+
+#. module: copelme_reports
+#: model:ir.actions.report,print_report_name:copelme_reports.action_report_bank_movement_detail
+msgid ""
+"'bank_movement_detail_' + (object.date_from or '') + '_' + (object.date_to "
+"or '') + '.pdf'"
+msgstr ""
+
+#. module: copelme_reports
+#: model:ir.actions.report,print_report_name:copelme_reports.action_report_bank_movement_detail_xlsx
+msgid ""
+"'bank_movement_detail_' + (object.date_from or '') + '_' + (object.date_to "
+"or '') + '.xlsx'"
+msgstr ""
+
+#. module: copelme_reports
+#: model:ir.actions.report,print_report_name:copelme_reports.action_report_general_ledger_copelme_html
+msgid ""
+"'libro_mayor_' + (object.date_from or '') + '_' + (object.date_to or '') + "
+"'.html'"
+msgstr ""
+
+#. module: copelme_reports
+#: model:ir.actions.report,print_report_name:copelme_reports.action_report_general_ledger_copelme
+msgid ""
+"'libro_mayor_' + (object.date_from or '') + '_' + (object.date_to or '') + "
+"'.pdf'"
+msgstr ""
+
+#. module: copelme_reports
+#: model:ir.actions.report,print_report_name:copelme_reports.action_report_general_ledger_copelme_xlsx
+msgid ""
+"'libro_mayor_' + (object.date_from or '') + '_' + (object.date_to or '') + "
+"'.xlsx'"
+msgstr ""
+
+#. module: copelme_reports
+#: model:ir.actions.report,print_report_name:copelme_reports.action_report_trial_balance_html
+msgid ""
+"'trial_balance_' + (object.date_from or '') + '_' + (object.date_to or '') "
+"+ '.html'"
+msgstr ""
+"'balance_comprobacion_' + (object.date_from or '') + '_' + (object.date_to "
+"or '') + '.html'"
+
+#. module: copelme_reports
+#: model:ir.actions.report,print_report_name:copelme_reports.action_report_trial_balance_xlsx
+msgid ""
+"'trial_balance_' + (object.date_from or '') + '_' + (object.date_to or '') "
+"+ '.xlsx'"
+msgstr ""
+"'balance_comprobacion_' + (object.date_from or '') + '_' + (object.date_to "
+"or '') + '.xlsx'"
+
+#. module: copelme_reports
+#: model_terms:ir.ui.view,arch_db:copelme_reports.bank_account_balances_wizard
+#: model_terms:ir.ui.view,arch_db:copelme_reports.bank_movement_detail_wizard
+#: model_terms:ir.ui.view,arch_db:copelme_reports.general_ledger_copelme_wizard
+#: model_terms:ir.ui.view,arch_db:copelme_reports.trial_balance_copelme_wizard
+msgid "<span class=\"oe_inline\">To</span>"
+msgstr "<span class=\"oe_inline\">Hasta</span>"
+
+#. module: copelme_reports
+#: model_terms:ir.ui.view,arch_db:copelme_reports.report_bank_account_balances_base
+msgid "Account"
+msgstr "Cuenta"
+
+#. module: copelme_reports
+#: model:ir.model.fields,field_description:copelme_reports.field_trial_balance_copelme_report_wizard__account_code_from
+msgid "Account Code From"
+msgstr "Código de Cuenta Desde"
+
+#. module: copelme_reports
+#: model:ir.model.fields,field_description:copelme_reports.field_trial_balance_copelme_report_wizard__account_code_to
+msgid "Account Code To"
+msgstr "Código de Cuenta Hasta"
+
+#. module: copelme_reports
+#: model_terms:ir.ui.view,arch_db:copelme_reports.report_bank_account_balances_base
+msgid "Account Description"
+msgstr ""
+
+#. module: copelme_reports
+#: model_terms:ir.ui.view,arch_db:copelme_reports.bank_account_balances_wizard
+#: model_terms:ir.ui.view,arch_db:copelme_reports.bank_movement_detail_wizard
+#: model_terms:ir.ui.view,arch_db:copelme_reports.general_ledger_copelme_wizard
+msgid "Account Filters"
+msgstr "Filtros de Cuenta"
+
+#. module: copelme_reports
+#: model_terms:ir.ui.view,arch_db:copelme_reports.report_general_ledger_copelme_base
+msgid "Ag"
+msgstr ""
+
+#. module: copelme_reports
+#: model:ir.model.fields.selection,name:copelme_reports.selection__trial_balance_copelme_report_wizard__target_move__all
+msgid "All Entries"
+msgstr "Todos los Asientos"
+
+#. module: copelme_reports
+#: model:ir.model.fields.selection,name:copelme_reports.selection__trial_balance_copelme_report_wizard__target_move__posted
+msgid "All Posted Entries"
+msgstr "Todos los Asientos Publicados"
+
+#. module: copelme_reports
+#: model_terms:ir.ui.view,arch_db:copelme_reports.general_ledger_copelme_wizard
+msgid "Analytic Accounts"
+msgstr "Cuentas Analíticas"
+
+#. module: copelme_reports
+#: model_terms:ir.ui.view,arch_db:copelme_reports.report_balance_copelme_sheet_base
+msgid "BALANCE DE COMPROBACION DE SUMAS Y SALDOS"
+msgstr "BALANCE DE COMPROBACIÓN DE SUMAS Y SALDOS"
+
+#. module: copelme_reports
+#: model_terms:ir.ui.view,arch_db:copelme_reports.report_bank_account_balances_base
+msgid "Balance $us"
+msgstr "Saldo $us"
+
+#. module: copelme_reports
+#: model_terms:ir.ui.view,arch_db:copelme_reports.report_bank_account_balances_base
+msgid "Balance Bs"
+msgstr "Saldo Bs"
+
+#. module: copelme_reports
+#: model:ir.actions.act_window,name:copelme_reports.action_bank_account_balances_wizard
+#: model:ir.actions.report,name:copelme_reports.action_report_bank_account_balances
+#: model:ir.actions.report,name:copelme_reports.action_report_bank_account_balances_html
+#: model:ir.actions.report,name:copelme_reports.action_report_bank_account_balances_xlsx
+#: model:ir.ui.menu,name:copelme_reports.menu_bank_account_balances_wizard
+msgid "Bank Account Balances"
+msgstr "Saldos de Cuentas Bancarias"
+
+#. module: copelme_reports
+#: model:ir.model,name:copelme_reports.model_report_copelme_reports_bank_account_balances
+msgid "Bank Account Balances Report"
+msgstr ""
+
+#. module: copelme_reports
+#: model:ir.model,name:copelme_reports.model_bank_account_balances_report_w
+msgid "Bank Account Balances Report Wizard"
+msgstr ""
+
+#. module: copelme_reports
+#: model:ir.model,name:copelme_reports.model_report_copelme_reports_bank_account_balances_xlsx
+msgid "Bank Account Balances XLSX Report"
+msgstr ""
+
+#. module: copelme_reports
+#: model:ir.actions.act_window,name:copelme_reports.action_bank_movement_detail_wizard
+#: model:ir.actions.report,name:copelme_reports.action_report_bank_movement_detail
+#: model:ir.actions.report,name:copelme_reports.action_report_bank_movement_detail_html
+#: model:ir.actions.report,name:copelme_reports.action_report_bank_movement_detail_xlsx
+#: model:ir.ui.menu,name:copelme_reports.menu_bank_movement_detail_wizard
+msgid "Bank Movement Detail"
+msgstr ""
+
+#. module: copelme_reports
+#: model:ir.model,name:copelme_reports.model_report_copelme_reports_bank_movement_detail
+msgid "Bank Movement Detail Report"
+msgstr ""
+
+#. module: copelme_reports
+#: model:ir.model,name:copelme_reports.model_bank_movement_detail_report_w
+msgid "Bank Movement Detail Report Wizard"
+msgstr ""
+
+#. module: copelme_reports
+#: model_terms:ir.ui.view,arch_db:copelme_reports.bank_movement_detail_wizard
+#: model_terms:ir.ui.view,arch_db:copelme_reports.general_ledger_copelme_wizard
+msgid "Branch"
+msgstr "Sucursal"
+
+#. module: copelme_reports
+#: model_terms:ir.ui.view,arch_db:copelme_reports.bank_account_balances_wizard
+#: model_terms:ir.ui.view,arch_db:copelme_reports.bank_movement_detail_wizard
+#: model_terms:ir.ui.view,arch_db:copelme_reports.general_ledger_copelme_wizard
+#: model_terms:ir.ui.view,arch_db:copelme_reports.trial_balance_copelme_wizard
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: copelme_reports
+#: model_terms:ir.ui.view,arch_db:copelme_reports.report_general_ledger_copelme_base
+msgid "Co"
+msgstr ""
+
+#. module: copelme_reports
+#: model:ir.model.fields,field_description:copelme_reports.field_bank_account_balances_report_w__company_id
+#: model:ir.model.fields,field_description:copelme_reports.field_bank_movement_detail_report_w__company_id
+#: model:ir.model.fields,field_description:copelme_reports.field_general_ledger_copelme_report_w__company_id
+#: model:ir.model.fields,field_description:copelme_reports.field_trial_balance_copelme_report_wizard__company_id
+msgid "Company"
+msgstr "Compañía"
+
+#. module: copelme_reports
+#: model:ir.ui.menu,name:copelme_reports.menu_balance_copelme_wizard
+msgid "Copelme Balance Trial"
+msgstr "Balance de Comprobación Copelme"
+
+#. module: copelme_reports
+#: model:ir.actions.act_window,name:copelme_reports.action_general_ledger_copelme_wizard
+#: model:ir.ui.menu,name:copelme_reports.menu_general_ledger_copelme_wizard
+msgid "Copelme General Ledger"
+msgstr "Libro Mayor Copelme"
+
+#. module: copelme_reports
+#: model:ir.model.fields,field_description:copelme_reports.field_bank_account_balances_report_w__create_uid
+#: model:ir.model.fields,field_description:copelme_reports.field_bank_movement_detail_report_w__create_uid
+#: model:ir.model.fields,field_description:copelme_reports.field_general_ledger_copelme_report_w__create_uid
+#: model:ir.model.fields,field_description:copelme_reports.field_trial_balance_copelme_report_wizard__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: copelme_reports
+#: model:ir.model.fields,field_description:copelme_reports.field_bank_account_balances_report_w__create_date
+#: model:ir.model.fields,field_description:copelme_reports.field_bank_movement_detail_report_w__create_date
+#: model:ir.model.fields,field_description:copelme_reports.field_general_ledger_copelme_report_w__create_date
+#: model:ir.model.fields,field_description:copelme_reports.field_trial_balance_copelme_report_wizard__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: copelme_reports
+#: model_terms:ir.ui.view,arch_db:copelme_reports.report_balance_copelme_sheet_base
+msgid "Crédito"
+msgstr ""
+
+#. module: copelme_reports
+#: model_terms:ir.ui.view,arch_db:copelme_reports.report_balance_copelme_sheet_base
+msgid "Crédito Bs"
+msgstr ""
+
+#. module: copelme_reports
+#: model_terms:ir.ui.view,arch_db:copelme_reports.report_bank_movement_detail_base
+msgid "Cuen:"
+msgstr ""
+
+#. module: copelme_reports
+#: model_terms:ir.ui.view,arch_db:copelme_reports.report_balance_copelme_sheet_base
+msgid "Cuenta"
+msgstr ""
+
+#. module: copelme_reports
+#: model:ir.model.fields,field_description:copelme_reports.field_bank_account_balances_report_w__current_datetime
+msgid "Current Date"
+msgstr ""
+
+#. module: copelme_reports
+#: model:ir.model.fields,field_description:copelme_reports.field_bank_account_balances_report_w__date_from
+#: model:ir.model.fields,field_description:copelme_reports.field_bank_movement_detail_report_w__date_from
+#: model:ir.model.fields,field_description:copelme_reports.field_general_ledger_copelme_report_w__date_from
+#: model:ir.model.fields,field_description:copelme_reports.field_trial_balance_copelme_report_wizard__date_from
+msgid "Date From"
+msgstr "Fecha Desde"
+
+#. module: copelme_reports
+#: model:ir.model.fields,field_description:copelme_reports.field_bank_account_balances_report_w__date_to
+#: model:ir.model.fields,field_description:copelme_reports.field_bank_movement_detail_report_w__date_to
+#: model:ir.model.fields,field_description:copelme_reports.field_general_ledger_copelme_report_w__date_to
+#: model:ir.model.fields,field_description:copelme_reports.field_trial_balance_copelme_report_wizard__date_to
+msgid "Date To"
+msgstr "Fecha Hasta"
+
+#. module: copelme_reports
+#: model:ir.model.fields,field_description:copelme_reports.field_bank_account_balances_report_w__date_range_id
+#: model:ir.model.fields,field_description:copelme_reports.field_bank_movement_detail_report_w__date_range_id
+#: model:ir.model.fields,field_description:copelme_reports.field_general_ledger_copelme_report_w__date_range_id
+#: model:ir.model.fields,field_description:copelme_reports.field_trial_balance_copelme_report_wizard__date_range_id
+msgid "Date range"
+msgstr "Rango de fechas"
+
+#. module: copelme_reports
+#: model_terms:ir.ui.view,arch_db:copelme_reports.report_bank_movement_detail_base
+#: model_terms:ir.ui.view,arch_db:copelme_reports.report_general_ledger_copelme_base
+msgid "Debe $us"
+msgstr ""
+
+#. module: copelme_reports
+#: model_terms:ir.ui.view,arch_db:copelme_reports.report_bank_movement_detail_base
+#: model_terms:ir.ui.view,arch_db:copelme_reports.report_general_ledger_copelme_base
+msgid "Debe Bs"
+msgstr ""
+
+#. module: copelme_reports
+#: model_terms:ir.ui.view,arch_db:copelme_reports.report_balance_copelme_sheet_base
+msgid "Descripción"
+msgstr ""
+
+#. module: copelme_reports
+#: model_terms:ir.ui.view,arch_db:copelme_reports.report_bank_movement_detail_base
+#: model_terms:ir.ui.view,arch_db:copelme_reports.report_general_ledger_copelme_base
+msgid "Detalle"
+msgstr ""
+
+#. module: copelme_reports
+#: model_terms:ir.ui.view,arch_db:copelme_reports.report_bank_movement_detail_base
+msgid "Detalle Diario Movimiento Bancario"
+msgstr ""
+
+#. module: copelme_reports
+#: model:ir.model.fields,field_description:copelme_reports.field_bank_account_balances_report_w__display_name
+#: model:ir.model.fields,field_description:copelme_reports.field_bank_movement_detail_report_w__display_name
+#: model:ir.model.fields,field_description:copelme_reports.field_general_ledger_copelme_report_w__display_name
+#: model:ir.model.fields,field_description:copelme_reports.field_trial_balance_copelme_report_wizard__display_name
+msgid "Display Name"
+msgstr "Nombre a Mostrar"
+
+#. module: copelme_reports
+#: model:ir.model.fields,help:copelme_reports.field_trial_balance_copelme_report_wizard__foreign_currency
+msgid ""
+"Display foreign currency for move lines, unless account currency is not "
+"setup through chart of accounts will display initial and final balance in "
+"that currency."
+msgstr ""
+"Mostrar moneda extranjera para líneas de movimiento, a menos que la moneda "
+"de la cuenta no esté configurada a través del plan de cuentas, mostrará el "
+"saldo inicial y final en esa moneda."
+
+#. module: copelme_reports
+#: model:ir.model.fields,field_description:copelme_reports.field_trial_balance_copelme_report_wizard__hide_parent_hierarchy_level
+msgid "Do not display parent levels"
+msgstr "No mostrar niveles superiores"
+
+#. module: copelme_reports
+#: model_terms:ir.ui.view,arch_db:copelme_reports.general_ledger_copelme_wizard
+msgid "Document Numbers"
+msgstr "Números de Documento"
+
+#. module: copelme_reports
+#: model_terms:ir.ui.view,arch_db:copelme_reports.report_balance_copelme_sheet_base
+msgid "Débito"
+msgstr ""
+
+#. module: copelme_reports
+#: model_terms:ir.ui.view,arch_db:copelme_reports.report_balance_copelme_sheet_base
+msgid "Débito Bs"
+msgstr ""
+
+#. module: copelme_reports
+#: model:ir.model.fields,help:copelme_reports.field_bank_account_balances_report_w__account_code_to
+#: model:ir.model.fields,help:copelme_reports.field_trial_balance_copelme_report_wizard__account_code_to
+msgid "Ending account in a range"
+msgstr "Cuenta final en un rango"
+
+#. module: copelme_reports
+#: model_terms:ir.ui.view,arch_db:copelme_reports.bank_account_balances_wizard
+#: model_terms:ir.ui.view,arch_db:copelme_reports.bank_movement_detail_wizard
+#: model_terms:ir.ui.view,arch_db:copelme_reports.general_ledger_copelme_wizard
+#: model_terms:ir.ui.view,arch_db:copelme_reports.trial_balance_copelme_wizard
+msgid "Export PDF"
+msgstr "Exportar PDF"
+
+#. module: copelme_reports
+#: model_terms:ir.ui.view,arch_db:copelme_reports.bank_account_balances_wizard
+#: model_terms:ir.ui.view,arch_db:copelme_reports.bank_movement_detail_wizard
+#: model_terms:ir.ui.view,arch_db:copelme_reports.general_ledger_copelme_wizard
+#: model_terms:ir.ui.view,arch_db:copelme_reports.trial_balance_copelme_wizard
+msgid "Export XLSX"
+msgstr "Exportar XLSX"
+
+#. module: copelme_reports
+#: model_terms:ir.ui.view,arch_db:copelme_reports.report_bank_movement_detail_base
+#: model_terms:ir.ui.view,arch_db:copelme_reports.report_general_ledger_copelme_base
+msgid "FINAL"
+msgstr ""
+
+#. module: copelme_reports
+#: model_terms:ir.ui.view,arch_db:copelme_reports.report_bank_movement_detail_base
+#: model_terms:ir.ui.view,arch_db:copelme_reports.report_general_ledger_copelme_base
+msgid "Fecha"
+msgstr ""
+
+#. module: copelme_reports
+#: model:ir.model.fields,field_description:copelme_reports.field_bank_account_balances_report_w__account_ids
+#: model:ir.model.fields,field_description:copelme_reports.field_bank_movement_detail_report_w__account_ids
+#: model:ir.model.fields,field_description:copelme_reports.field_general_ledger_copelme_report_w__account_ids
+#: model:ir.model.fields,field_description:copelme_reports.field_trial_balance_copelme_report_wizard__account_ids
+msgid "Filter accounts"
+msgstr "Filtrar cuentas"
+
+#. module: copelme_reports
+#: model:ir.model.fields,field_description:copelme_reports.field_general_ledger_copelme_report_w__analytic_account_ids
+msgid "Filter by Analytic Accounts"
+msgstr "Filtrar por Cuentas Analíticas"
+
+#. module: copelme_reports
+#: model:ir.model.fields,field_description:copelme_reports.field_bank_movement_detail_report_w__branch_ids
+#: model:ir.model.fields,field_description:copelme_reports.field_general_ledger_copelme_report_w__branch_ids
+msgid "Filter by Branches"
+msgstr "Filtrar por Sucursales"
+
+#. module: copelme_reports
+#: model:ir.model.fields,field_description:copelme_reports.field_general_ledger_copelme_report_w__document_number_ids
+msgid "Filter by Document Numbers"
+msgstr "Filtrar por Números de Documento"
+
+#. module: copelme_reports
+#: model:ir.model.fields,field_description:copelme_reports.field_trial_balance_copelme_report_wizard__partner_ids
+msgid "Filter partners"
+msgstr "Filtrar socios"
+
+#. module: copelme_reports
+#: model:ir.model.fields,field_description:copelme_reports.field_bank_account_balances_report_w__account_code_from
+#: model:ir.model.fields,field_description:copelme_reports.field_bank_movement_detail_report_w__account_code_from
+#: model:ir.model.fields,field_description:copelme_reports.field_general_ledger_copelme_report_w__account_code_from
+#: model_terms:ir.ui.view,arch_db:copelme_reports.bank_account_balances_wizard
+#: model_terms:ir.ui.view,arch_db:copelme_reports.bank_movement_detail_wizard
+#: model_terms:ir.ui.view,arch_db:copelme_reports.general_ledger_copelme_wizard
+msgid "From Account"
+msgstr "Desde Cuenta"
+
+#. module: copelme_reports
+#: model_terms:ir.ui.view,arch_db:copelme_reports.trial_balance_copelme_wizard
+msgid "From Code"
+msgstr "Desde Código"
+
+#. module: copelme_reports
+#: model:ir.model.fields,field_description:copelme_reports.field_bank_account_balances_report_w__fy_start_date
+#: model:ir.model.fields,field_description:copelme_reports.field_bank_movement_detail_report_w__fy_start_date
+#: model:ir.model.fields,field_description:copelme_reports.field_general_ledger_copelme_report_w__fy_start_date
+#: model:ir.model.fields,field_description:copelme_reports.field_trial_balance_copelme_report_wizard__fy_start_date
+msgid "Fy Start Date"
+msgstr "Fecha Inicio Ejercicio"
+
+#. module: copelme_reports
+#: model:ir.model,name:copelme_reports.model_report_copelme_reports_general_ledger_copelme
+msgid "General Ledger Copelme Report"
+msgstr "Reporte Libro Mayor Copelme"
+
+#. module: copelme_reports
+#: model:ir.model,name:copelme_reports.model_general_ledger_copelme_report_w
+msgid "General Ledger Copelme Report Wizard"
+msgstr "Asistente Reporte Libro Mayor Copelme"
+
+#. module: copelme_reports
+#: model:ir.model,name:copelme_reports.model_report_copelme_reports_general_ledger_copelme_xlsx
+msgid "General Ledger Copelme XLSX Report"
+msgstr ""
+
+#. module: copelme_reports
+#: model_terms:ir.ui.view,arch_db:copelme_reports.report_bank_movement_detail_base
+#: model_terms:ir.ui.view,arch_db:copelme_reports.report_general_ledger_copelme_base
+msgid "Haber $us"
+msgstr ""
+
+#. module: copelme_reports
+#: model_terms:ir.ui.view,arch_db:copelme_reports.report_bank_movement_detail_base
+#: model_terms:ir.ui.view,arch_db:copelme_reports.report_general_ledger_copelme_base
+msgid "Haber Bs"
+msgstr ""
+
+#. module: copelme_reports
+#: model:ir.model.fields,field_description:copelme_reports.field_trial_balance_copelme_report_wizard__hide_account_at_0
+msgid "Hide accounts at 0"
+msgstr "Ocultar cuentas en 0"
+
+#. module: copelme_reports
+#: model:ir.model.fields,field_description:copelme_reports.field_trial_balance_copelme_report_wizard__show_hierarchy_level
+msgid "Hierarchy Levels to display"
+msgstr "Niveles de jerarquía a mostrar"
+
+#. module: copelme_reports
+#: model:ir.model.fields,field_description:copelme_reports.field_bank_account_balances_report_w__id
+#: model:ir.model.fields,field_description:copelme_reports.field_bank_movement_detail_report_w__id
+#: model:ir.model.fields,field_description:copelme_reports.field_general_ledger_copelme_report_w__id
+#: model:ir.model.fields,field_description:copelme_reports.field_trial_balance_copelme_report_wizard__id
+msgid "ID"
+msgstr ""
+
+#. module: copelme_reports
+#: model_terms:ir.ui.view,arch_db:copelme_reports.report_bank_movement_detail_base
+#: model_terms:ir.ui.view,arch_db:copelme_reports.report_general_ledger_copelme_base
+msgid "INICIAL"
+msgstr ""
+
+#. module: copelme_reports
+#: model:ir.model.fields,help:copelme_reports.field_general_ledger_copelme_report_w__show_foreign_currency
+msgid "If checked, will show USD currency columns in the report"
+msgstr ""
+
+#. module: copelme_reports
+#: model:ir.model.fields,field_description:copelme_reports.field_trial_balance_copelme_report_wizard__journal_ids
+msgid "Journal"
+msgstr "Diario"
+
+#. module: copelme_reports
+#: model:ir.model.fields,field_description:copelme_reports.field_bank_account_balances_report_w____last_update
+#: model:ir.model.fields,field_description:copelme_reports.field_bank_movement_detail_report_w____last_update
+#: model:ir.model.fields,field_description:copelme_reports.field_general_ledger_copelme_report_w____last_update
+#: model:ir.model.fields,field_description:copelme_reports.field_trial_balance_copelme_report_wizard____last_update
+msgid "Last Modified on"
+msgstr "Última Modificación el"
+
+#. module: copelme_reports
+#: model:ir.model.fields,field_description:copelme_reports.field_bank_account_balances_report_w__write_uid
+#: model:ir.model.fields,field_description:copelme_reports.field_bank_movement_detail_report_w__write_uid
+#: model:ir.model.fields,field_description:copelme_reports.field_general_ledger_copelme_report_w__write_uid
+#: model:ir.model.fields,field_description:copelme_reports.field_trial_balance_copelme_report_wizard__write_uid
+msgid "Last Updated by"
+msgstr "Última Actualización por"
+
+#. module: copelme_reports
+#: model:ir.model.fields,field_description:copelme_reports.field_bank_account_balances_report_w__write_date
+#: model:ir.model.fields,field_description:copelme_reports.field_bank_movement_detail_report_w__write_date
+#: model:ir.model.fields,field_description:copelme_reports.field_general_ledger_copelme_report_w__write_date
+#: model:ir.model.fields,field_description:copelme_reports.field_trial_balance_copelme_report_wizard__write_date
+msgid "Last Updated on"
+msgstr "Última Actualización el"
+
+#. module: copelme_reports
+#: model:ir.actions.report,name:copelme_reports.action_report_general_ledger_copelme
+#: model:ir.actions.report,name:copelme_reports.action_report_general_ledger_copelme_html
+#: model:ir.actions.report,name:copelme_reports.action_report_general_ledger_copelme_xlsx
+msgid "Libro Mayor Copelme"
+msgstr "Libro Mayor Copelme XLSX"
+
+#. module: copelme_reports
+#: model_terms:ir.ui.view,arch_db:copelme_reports.report_general_ledger_copelme_base
+msgid "Libro Mayor General"
+msgstr ""
+
+#. module: copelme_reports
+#: model:ir.model.fields,field_description:copelme_reports.field_trial_balance_copelme_report_wizard__limit_hierarchy_level
+msgid "Limit hierarchy levels"
+msgstr "Limitar niveles de jerarquía"
+
+#. module: copelme_reports
+#: model_terms:ir.ui.view,arch_db:copelme_reports.report_balance_copelme_sheet_base
+msgid "Mon."
+msgstr ""
+
+#. module: copelme_reports
+#: model:ir.model.fields,field_description:copelme_reports.field_bank_movement_detail_report_w__show_date
+#: model_terms:ir.ui.view,arch_db:copelme_reports.bank_movement_detail_wizard
+msgid "Mostrar fecha en reporte"
+msgstr ""
+
+#. module: copelme_reports
+#: model_terms:ir.ui.view,arch_db:copelme_reports.report_bank_account_balances_base
+#: model_terms:ir.ui.view,arch_db:copelme_reports.report_bank_movement_detail_base
+#: model_terms:ir.ui.view,arch_db:copelme_reports.report_general_ledger_copelme_base
+msgid "NIT:"
+msgstr ""
+
+#. module: copelme_reports
+#: model_terms:ir.ui.view,arch_db:copelme_reports.report_bank_account_balances_base
+msgid "No bank accounts found with balances in the selected period"
+msgstr ""
+
+#. module: copelme_reports
+#: model_terms:ir.ui.view,arch_db:copelme_reports.report_bank_movement_detail_base
+msgid "No se encontraron movimientos bancarios en el período seleccionado"
+msgstr ""
+
+#. module: copelme_reports
+#: model_terms:ir.ui.view,arch_db:copelme_reports.report_general_ledger_copelme_base
+msgid "No se encontraron movimientos contables en el período seleccionado"
+msgstr ""
+
+#. module: copelme_reports
+#: model:ir.model.fields,field_description:copelme_reports.field_trial_balance_copelme_report_wizard__not_only_one_unaffected_earnings_account
+msgid "Not Only One Unaffected Earnings Account"
+msgstr "No Solo Una Cuenta de Resultados No Afectados"
+
+#. module: copelme_reports
+#: model_terms:ir.ui.view,arch_db:copelme_reports.report_bank_movement_detail_base
+#: model_terms:ir.ui.view,arch_db:copelme_reports.report_general_ledger_copelme_base
+msgid "Núm."
+msgstr ""
+
+#. module: copelme_reports
+#: model_terms:ir.ui.view,arch_db:copelme_reports.report_bank_account_balances_base
+msgid "PAG"
+msgstr ""
+
+#. module: copelme_reports
+#: model_terms:ir.ui.view,arch_db:copelme_reports.report_balance_copelme_sheet_base
+msgid "Partner"
+msgstr "Socio"
+
+#. module: copelme_reports
+#: model:ir.model.fields,field_description:copelme_reports.field_trial_balance_copelme_report_wizard__payable_accounts_only
+msgid "Payable Accounts Only"
+msgstr "Solo Cuentas por Pagar"
+
+#. module: copelme_reports
+#: model_terms:ir.ui.view,arch_db:copelme_reports.report_general_ledger_copelme_base
+msgid "Pe"
+msgstr ""
+
+#. module: copelme_reports
+#: model_terms:ir.ui.view,arch_db:copelme_reports.report_bank_movement_detail_base
+msgid "Peri:"
+msgstr ""
+
+#. module: copelme_reports
+#: model_terms:ir.ui.view,arch_db:copelme_reports.report_bank_account_balances_base
+msgid "Period:"
+msgstr ""
+
+#. module: copelme_reports
+#: model_terms:ir.ui.view,arch_db:copelme_reports.report_balance_copelme_sheet_base
+msgid "Perí:"
+msgstr "Período:"
+
+#. module: copelme_reports
+#: model_terms:ir.ui.view,arch_db:copelme_reports.report_general_ledger_copelme_base
+msgid "Período:"
+msgstr ""
+
+#. module: copelme_reports
+#: model:ir.model.fields,field_description:copelme_reports.field_trial_balance_copelme_report_wizard__receivable_accounts_only
+msgid "Receivable Accounts Only"
+msgstr "Solo Cuentas por Cobrar"
+
+#. module: copelme_reports
+#: model_terms:ir.ui.view,arch_db:copelme_reports.report_general_ledger_copelme_base
+msgid "Ref."
+msgstr ""
+
+#. module: copelme_reports
+#: model_terms:ir.ui.view,arch_db:copelme_reports.report_bank_movement_detail_base
+msgid "Referencia"
+msgstr ""
+
+#. module: copelme_reports
+#: model_terms:ir.ui.view,arch_db:copelme_reports.report_bank_account_balances_base
+msgid "SALDOS BANCOS PARA CHEQUES"
+msgstr ""
+
+#. module: copelme_reports
+#: model_terms:ir.ui.view,arch_db:copelme_reports.report_bank_movement_detail_base
+#: model_terms:ir.ui.view,arch_db:copelme_reports.report_general_ledger_copelme_base
+msgid "Saldo $us"
+msgstr ""
+
+#. module: copelme_reports
+#: model_terms:ir.ui.view,arch_db:copelme_reports.report_bank_movement_detail_base
+#: model_terms:ir.ui.view,arch_db:copelme_reports.report_general_ledger_copelme_base
+msgid "Saldo Bs"
+msgstr ""
+
+#. module: copelme_reports
+#: model_terms:ir.ui.view,arch_db:copelme_reports.report_balance_copelme_sheet_base
+#: model_terms:ir.ui.view,arch_db:copelme_reports.report_bank_movement_detail_base
+#: model_terms:ir.ui.view,arch_db:copelme_reports.report_general_ledger_copelme_base
+msgid "Saldo Final"
+msgstr ""
+
+#. module: copelme_reports
+#: model_terms:ir.ui.view,arch_db:copelme_reports.report_balance_copelme_sheet_base
+msgid "Saldo Final Bs"
+msgstr ""
+
+#. module: copelme_reports
+#: model_terms:ir.ui.view,arch_db:copelme_reports.report_balance_copelme_sheet_base
+msgid "Saldo Final Mon."
+msgstr ""
+
+#. module: copelme_reports
+#: model_terms:ir.ui.view,arch_db:copelme_reports.report_balance_copelme_sheet_base
+msgid "Saldo Inic. Mon."
+msgstr ""
+
+#. module: copelme_reports
+#: model_terms:ir.ui.view,arch_db:copelme_reports.report_balance_copelme_sheet_base
+#: model_terms:ir.ui.view,arch_db:copelme_reports.report_bank_movement_detail_base
+#: model_terms:ir.ui.view,arch_db:copelme_reports.report_general_ledger_copelme_base
+msgid "Saldo Inicial"
+msgstr ""
+
+#. module: copelme_reports
+#: model_terms:ir.ui.view,arch_db:copelme_reports.report_balance_copelme_sheet_base
+msgid "Saldo Inicial Bs"
+msgstr ""
+
+#. module: copelme_reports
+#: model:ir.model.fields,field_description:copelme_reports.field_trial_balance_copelme_report_wizard__show_partner_details
+msgid "Show Partner Details"
+msgstr "Mostrar Detalles de Socio"
+
+#. module: copelme_reports
+#: model:ir.model.fields,field_description:copelme_reports.field_general_ledger_copelme_report_w__show_date
+#: model_terms:ir.ui.view,arch_db:copelme_reports.general_ledger_copelme_wizard
+msgid "Show date"
+msgstr "Mostrar Fecha"
+
+#. module: copelme_reports
+#: model:ir.model.fields,field_description:copelme_reports.field_general_ledger_copelme_report_w__show_foreign_currency
+#: model:ir.model.fields,field_description:copelme_reports.field_trial_balance_copelme_report_wizard__foreign_currency
+#: model_terms:ir.ui.view,arch_db:copelme_reports.general_ledger_copelme_wizard
+msgid "Show foreign currency"
+msgstr "Mostrar moneda extranjera"
+
+#. module: copelme_reports
+#: model:ir.model.fields,field_description:copelme_reports.field_trial_balance_copelme_report_wizard__show_hierarchy
+msgid "Show hierarchy"
+msgstr "Mostrar jerarquía"
+
+#. module: copelme_reports
+#: model:ir.model.fields,help:copelme_reports.field_bank_account_balances_report_w__account_code_from
+#: model:ir.model.fields,help:copelme_reports.field_trial_balance_copelme_report_wizard__account_code_from
+msgid "Starting account in a range"
+msgstr "Cuenta inicial en un rango"
+
+#. module: copelme_reports
+#: model_terms:ir.ui.view,arch_db:copelme_reports.report_bank_movement_detail_base
+msgid "Sucu:"
+msgstr ""
+
+#. module: copelme_reports
+#: model:ir.model.fields,field_description:copelme_reports.field_trial_balance_copelme_report_wizard__target_move
+msgid "Target Moves"
+msgstr "Movimientos Objetivo"
+
+#. module: copelme_reports
+#: model_terms:ir.ui.view,arch_db:copelme_reports.report_bank_movement_detail_base
+#: model_terms:ir.ui.view,arch_db:copelme_reports.report_general_ledger_copelme_base
+msgid "Ti"
+msgstr ""
+
+#. module: copelme_reports
+#: model:ir.model.fields,field_description:copelme_reports.field_bank_account_balances_report_w__account_code_to
+#: model:ir.model.fields,field_description:copelme_reports.field_bank_movement_detail_report_w__account_code_to
+#: model:ir.model.fields,field_description:copelme_reports.field_general_ledger_copelme_report_w__account_code_to
+msgid "To Account"
+msgstr "Hasta Cuenta"
+
+#. module: copelme_reports
+#: model_terms:ir.ui.view,arch_db:copelme_reports.report_balance_copelme_sheet_base
+msgid "Total"
+msgstr ""
+
+#. module: copelme_reports
+#: model:ir.actions.report,name:copelme_reports.action_report_trial_balance_html
+#: model:ir.actions.report,name:copelme_reports.action_report_trial_balance_xlsx
+#: model:ir.actions.report,name:copelme_reports.action_report_trial_copelme_balance_qweb
+msgid "Trial Balance"
+msgstr "Balance de Sumas y Saldos HTML"
+
+#. module: copelme_reports
+#: model:ir.actions.act_window,name:copelme_reports.action_trial_balance_copelme_wizard
+msgid "Trial Balance Copelme"
+msgstr "Balance de Sumas y Saldos Copelme"
+
+#. module: copelme_reports
+#: model:ir.model,name:copelme_reports.model_report_copelme_reports_balance_copelme_sheet
+msgid "Trial Balance Copelme Report"
+msgstr "Reporte Balance de Sumas y saldos Copelme"
+
+#. module: copelme_reports
+#: model:ir.model,name:copelme_reports.model_trial_balance_copelme_report_wizard
+msgid "Trial Balance Copelme Report Wizard"
+msgstr "Asistente Reporte Balance de Sumas y Saldos Copelme"
+
+#. module: copelme_reports
+#: model:ir.actions.report,name:copelme_reports.report_trial_balance_xlsx
+msgid "Trial Balance XLSX"
+msgstr "Balance de CSumas y Saldos XLSX"
+
+#. module: copelme_reports
+#: model:ir.model,name:copelme_reports.model_report_copelme_reports_report_trial_balance_xlsx
+msgid "Trial Balance XLSX Report"
+msgstr "Reporte Balance de Sumas y Saldos XLSX"
+
+#. module: copelme_reports
+#: model_terms:ir.ui.view,arch_db:copelme_reports.trial_balance_copelme_wizard
+msgid ""
+"Trial Balance can be computed only if selected company have only\n"
+"                        one unaffected earnings account."
+msgstr ""
+"El Balance de Comprobación solo puede calcularse si la compañía "
+"seleccionada tiene solo una cuenta de resultados no afectados."
+
+#. module: copelme_reports
+#: model:ir.model.fields,field_description:copelme_reports.field_trial_balance_copelme_report_wizard__unaffected_earnings_account
+msgid "Unaffected Earnings Account"
+msgstr "Cuenta de Resultados No Afectados"
+
+#. module: copelme_reports
+#: model:ir.model.fields,help:copelme_reports.field_trial_balance_copelme_report_wizard__show_hierarchy
+msgid "Use when your account groups are hierarchical"
+msgstr "Usar cuando los grupos de cuentas son jerárquicos"
+
+#. module: copelme_reports
+#: model_terms:ir.ui.view,arch_db:copelme_reports.bank_account_balances_wizard
+#: model_terms:ir.ui.view,arch_db:copelme_reports.bank_movement_detail_wizard
+#: model_terms:ir.ui.view,arch_db:copelme_reports.general_ledger_copelme_wizard
+#: model_terms:ir.ui.view,arch_db:copelme_reports.trial_balance_copelme_wizard
+msgid "View"
+msgstr "Ver"
+
+#. module: copelme_reports
+#: model:ir.model.fields,help:copelme_reports.field_trial_balance_copelme_report_wizard__hide_account_at_0
+msgid ""
+"When this option is enabled, the trial balance will not display accounts "
+"that have initial balance = debit = credit = end balance = 0"
+msgstr ""
+"Cuando esta opción está habilitada, el balance de comprobación no mostrará "
+"cuentas que tengan saldo inicial = débito = crédito = saldo final = 0"
+
+#. module: copelme_reports
+#: model_terms:ir.ui.view,arch_db:copelme_reports.report_bank_movement_detail_base
+#: model_terms:ir.ui.view,arch_db:copelme_reports.report_general_ledger_copelme_base
+msgid "al"
+msgstr ""
+
+#. module: copelme_reports
+#: model_terms:ir.ui.view,arch_db:copelme_reports.bank_account_balances_wizard
+#: model_terms:ir.ui.view,arch_db:copelme_reports.bank_movement_detail_wizard
+#: model_terms:ir.ui.view,arch_db:copelme_reports.general_ledger_copelme_wizard
+#: model_terms:ir.ui.view,arch_db:copelme_reports.trial_balance_copelme_wizard
+msgid "or"
+msgstr "o"
+
+#. module: copelme_reports
+#: model_terms:ir.ui.view,arch_db:copelme_reports.report_bank_account_balances_base
+msgid "to"
+msgstr ""
+
+#. module: copelme_reports
+#: model_terms:ir.ui.view,arch_db:copelme_reports.report_balance_copelme_sheet_base
+msgid ""
+"|\n"
+"                        Cuen:"
+msgstr ""
+
+#. module: copelme_reports
+#: model_terms:ir.ui.view,arch_db:copelme_reports.report_bank_account_balances_base
+msgid "| Accounts:"
+msgstr ""
+
+#. module: copelme_reports
+#: model_terms:ir.ui.view,arch_db:copelme_reports.report_general_ledger_copelme_base
+msgid "| Cuentas:"
+msgstr ""
+
+#. module: copelme_reports
+#: model_terms:ir.ui.view,arch_db:copelme_reports.report_balance_copelme_sheet_base
+msgid "| NIT:"
+msgstr ""

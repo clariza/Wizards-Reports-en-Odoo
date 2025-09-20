@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <template id="copelme_reports.internal_layout">
+        <!-- Contenido principal -->
+        <div class="article o_account_financial_reports_page">
+            <t t-out="0" />
+        </div>
+
+    </template>
+</odoo>

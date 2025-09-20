@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <template id="general_ledger_copelme">
+    <t t-call="web.html_container">
+      <t t-foreach="docs" t-as="o">
+        <t t-call="copelme_reports.internal_layout">
+          <t t-call="copelme_reports.report_general_ledger_copelme_base"/>
+        </t>
+      </t>
+    </t>
+  </template>
+
+  <template id="report_general_ledger_copelme_base">
+    <t t-set="title">Libro Mayor General</t>
+    <t t-set="current_date" t-value="datetime.datetime.now().strftime('%d/%m/%y')"/>
+
+    <style>
+      .general-ledger { font-family: 'Helvetica Neue', Arial, sans-serif; color: #333; }
+      .header-date { text-align: right; margin-bottom: 0.5rem; font-size: 0.85rem; color: #666; }
+      .report-header { display: flex; flex-direction: column; margin-bottom: 1rem; border-bottom: 1px solid #e0e0e0; padding-bottom: 0.5rem; }
+      .company-info { display: flex; justify-content: space-between; margin-bottom: 0.5rem; }
+      .company-name { font-size: 0.9rem; font-weight: 500; }
+      .company-vat { font-size: 0.8rem; color: #666; }
+      .title-container { text-align: center; margin-bottom: 0.5rem; }
+      .title-text { font-size: 1.3rem; font-weight: 600; color: #333; margin: 0; }
+      .period-info-container { text-align: center; }
+      .period-info { font-size: 0.85rem; color: #666; display: inline-block; }
+      .no-movements { text-align: center; padding: 1.5rem; background: #f9f9f9; border-radius: 4px; margin: 1rem 0; color: #666; }
+      .account-section { margin-bottom: 2rem; page-break-inside: avoid; }
+      .account-header { background: #f5f5f5; padding: 0.5rem 1rem; border-bottom: 1px solid #e0e0e0; }
+      .account-title { font-size: 1rem; font-weight: 500; color: #444; }
+      .ledger-table { width: 100%; border-collapse: collapse; font-size: 0.7rem; margin-top: 0.5rem; }
+      .table-header { background: #f9f9f9; border-bottom: 1px solid #ddd; }
+      .table-cell { padding: 0.5rem; }
+      .text-left { text-align: left; } .text-right { text-align: right; } .text-center { text-align: center; }
+      .initial-row, .movement-row, .final-row { border-bottom: 1px solid #eee; }
+      .final-row { background: #f5f5f5; font-weight: 500; border-top: 1px solid #ddd; }
+      .italic-text { font-style: italic; color: #666; }
+      .analytic-cell { color: #555; }
+    </style>
+
+    <div class="general-ledger page">
+      <t t-if="show_date">
+        <div class="header-date"><span t-esc="current_date"/></div>
+      </t>
+
+      <div class="report-header">
+        <div class="company-info">
+          <div>
+            <div class="company-name"><span t-esc="company_name"/></div>
+            <div class="company-vat">NIT: <span t-esc="company_vat or 'No disponible'"/></div>
+          </div>
+        </div>
+
+        <div class="title-container">
+          <h1 class="title-text"><span t-esc="title"/></h1>
+        </div>
+
+        <div class="period-info-container">
+          <div class="period-info">
+            Período: <span t-esc="date_from"/> al <span t-esc="date_to"/>
+            <t t-if="account_code_from and account_code_to">
+              | Cuentas: <span t-esc="account_code_from"/> - <span t-esc="account_code_to"/>
+            </t>
+          </div>
+        </div>
+      </div>
+
+      <t t-set="has_movements" t-value="any(account['move_lines'] for account in general_ledger_copelme)"/>
+
+      <t t-if="not has_movements">
+        <div class="no-movements">
+          <h3>No se encontraron movimientos contables en el período seleccionado</h3>
+        </div>
+      </t>
+
+      <t t-if="has_movements">
+        <t t-foreach="general_ledger_copelme" t-as="account">
+          <t t-if="account['move_lines']">
+            <div class="account-section">
+              <div class="account-header">
+                <h3 class="account-title">
+                  <span t-esc="account['code']"/> - <span t-esc="account['name']"/>
+                </h3>
+              </div>
+
+              <table class="ledger-table">
+                <thead>
+                  <tr class="table-header">
+                    <th class="table-cell text-left" style="width: 5%;">Ag</th>
+                    <th class="table-cell text-left" style="width: 5%;">Fecha</th>
+                    <th class="table-cell text-left" style="width: 4%;">Co</th>
+                    <th class="table-cell text-left" style="width: 4%;">Ti</th>
+                    <th class="table-cell text-center" style="width: 3%;">Pe</th>
+                    <th class="table-cell text-left" style="width: 5%;">Núm.</th>
+                    <th class="table-cell text-left" style="width: 5%;">Docu</th>
+                    <th class="table-cell text-left" style="width: 10%;">Ref.</th>
+                    <th class="table-cell text-left" style="width: 15%;">Detalle</th>
+                    <th class="table-cell text-right" style="width: 6%;">Debe Bs</th>
+                    <th class="table-cell text-right" style="width: 6%;">Haber Bs</th>
+                    <th class="table-cell text-right" style="width: 6%;">Saldo Bs</th>
+                    <t t-if="show_foreign_currency">
+                      <th class="table-cell text-right">Debe $us</th>
+                      <th class="table-cell text-right">Haber $us</th>
+                      <th class="table-cell text-right">Saldo $us</th>
+                    </t>
+                  </tr>
+                </thead>
+
+                <tbody>
+                  <!-- Saldo inicial -->
+                  <tr class="initial-row">
+                    <td class="table-cell" style="font-weight: 500;">INICIAL</td>
+                    <td class="table-cell" colspan="7"></td>
+                    <td class="table-cell italic-text">Saldo Inicial</td>
+                    <td class="table-cell text-right"><span t-esc="'{:,.2f}'.format(account['init_bal']['debit'])"/></td>
+                    <td class="table-cell text-right"><span t-esc="'{:,.2f}'.format(account['init_bal']['credit'])"/></td>
+                    <td class="table-cell text-right" style="font-weight: 500;"><span t-esc="'{:,.2f}'.format(account['init_bal']['balance'])"/></td>
+                    <t t-if="show_foreign_currency">
+                      <td class="table-cell text-right"><span t-esc="'{:,.2f}'.format(account['init_bal']['debit'] / account['usd_rate'])"/></td>
+                      <td class="table-cell text-right"><span t-esc="'{:,.2f}'.format(account['init_bal']['credit'] / account['usd_rate'])"/></td>
+                      <td class="table-cell text-right"><span t-esc="'{:,.2f}'.format(account['init_bal']['balance'] / account['usd_rate'])"/></td>
+                    </t>
+                  </tr>
+
+                  <!-- Movimientos -->
+                   <!-- Movimientos -->
+        <t t-foreach="account['move_lines']" t-as="line">
+            <tr class="movement-row">
+                <td class="table-cell analytic-cell"><span t-esc="line.get('analytic_names', '')"/></td>
+                <td class="table-cell"><span t-esc="line['date'].strftime('%d/%m/%y')"/></td>
+                <td class="table-cell"><span t-esc="line.get('branch_code', '')"/></td>
+                <td class="table-cell"><span t-esc="line.get('picking_type', '')"/></td>
+                <td class="table-cell text-center"><span t-esc="line['date'].strftime('%m')"/></td>
+                <td class="table-cell"><span t-esc="line.get('correlativo', '')"/></td>
+                <td class="table-cell"><span t-esc="line.get('doc_numbers', '')"/></td>  <!-- Nueva celda -->
+                <td class="table-cell"><span t-esc="line.get('ref', '')"/></td>
+                <td class="table-cell"><span t-esc="line.get('name', '')"/></td>
+                <td class="table-cell text-right"><span t-esc="'{:,.2f}'.format(line['debit'])"/></td>
+                <td class="table-cell text-right"><span t-esc="'{:,.2f}'.format(line['credit'])"/></td>
+                <td class="table-cell text-right"><span t-esc="'{:,.2f}'.format(line['balance'])"/></td>
+                <t t-if="show_foreign_currency">
+                    <td class="table-cell text-right"><span t-esc="'{:,.2f}'.format(line['debit'] / account['usd_rate'])"/></td>
+                    <td class="table-cell text-right"><span t-esc="'{:,.2f}'.format(line['credit'] / account['usd_rate'])"/></td>
+                    <td class="table-cell text-right"><span t-esc="'{:,.2f}'.format(line['balance'] / account['usd_rate'])"/></td>
+                </t>
+            </tr>
+        </t>
+
+                  <!-- Saldo final -->
+                  <tr class="final-row">
+                    <td class="table-cell">FINAL</td>
+                    <td class="table-cell" colspan="7"></td>
+                    <td class="table-cell italic-text">Saldo Final</td>
+                    <td class="table-cell text-right"><span t-esc="'{:,.2f}'.format(account['fin_bal']['debit'])"/></td>
+                    <td class="table-cell text-right"><span t-esc="'{:,.2f}'.format(account['fin_bal']['credit'])"/></td>
+                    <td class="table-cell text-right"><span t-esc="'{:,.2f}'.format(account['fin_bal']['balance'])"/></td>
+                    <t t-if="show_foreign_currency">
+                      <td class="table-cell text-right"><span t-esc="'{:,.2f}'.format(account['fin_bal']['debit'] / account['usd_rate'])"/></td>
+                      <td class="table-cell text-right"><span t-esc="'{:,.2f}'.format(account['fin_bal']['credit'] / account['usd_rate'])"/></td>
+                      <td class="table-cell text-right"><span t-esc="'{:,.2f}'.format(account['fin_bal']['balance'] / account['usd_rate'])"/></td>
+                    </t>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </t>
+        </t>
+      </t>
+    </div>
+  </template>
+</odoo>

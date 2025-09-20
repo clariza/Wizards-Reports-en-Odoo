@@ -1,0 +1,800 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* btc_report_stock
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 14.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2022-12-21 17:52+0000\n"
+"PO-Revision-Date: 2022-12-21 14:15-0400\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: \n"
+"X-Generator: Poedit 3.1\n"
+
+#. module: btc_report_stock
+#: model:ir.actions.report,print_report_name:btc_report_stock.product_margin_report_btc
+msgid "'Product Margin Report'"
+msgstr "'Informe de Margen de Producto'"
+
+#. module: btc_report_stock
+#: model:ir.actions.report,print_report_name:btc_report_stock.sale_margin_report_btc
+msgid "'Sale Margin Report'"
+msgstr "'Informe de Margen de Venta'"
+
+#. module: btc_report_stock
+#: model:ir.actions.report,print_report_name:btc_report_stock.stock_product_report_btc
+msgid "'Stock Product Valuation Report'"
+msgstr "'Informe de Margen de Venta de PRoductos'"
+
+#. module: btc_report_stock
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.report_picking
+msgid ""
+"<i class=\"fa fa-exclamation-triangle\"/>\n"
+"                                All products could not be reserved. Click on the \"Check Availability\" button to try to reserve products."
+msgstr ""
+"<i class=\"fa fa-exclamation-triangle\"/>\n"
+"                                No se han podido reservar todos los productos. Haga clic en el botón \"Comprobar disponibilidad\" para intentar reservar productos."
+
+#. module: btc_report_stock
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.report_picking
+msgid "<span><strong>Customer Address:</strong></span>"
+msgstr "<span><strong>Dirección del cliente::</strong></span>"
+
+#. module: btc_report_stock
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.report_picking
+msgid "<span><strong>Delivery Address:</strong></span>"
+msgstr "<span><strong>Dirección de Entrega:</strong></span>"
+
+#. module: btc_report_stock
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.report_picking
+msgid "<span><strong>Vendor Address:</strong></span>"
+msgstr "<span><strong>Dirección del proveedor:</strong></span>"
+
+#. module: btc_report_stock
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.report_picking
+msgid "<span><strong>Warehouse Address:</strong></span>"
+msgstr "<span><strong>Dirección del almacén:</strong></span>"
+
+#. module: btc_report_stock
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.report_inventory
+msgid ""
+"<strong>\n"
+"                                <b>Date:</b>\n"
+"                            </strong>"
+msgstr ""
+"<strong>\n"
+"                                <b>Fecha:</b>\n"
+"                            </strong>"
+
+#. module: btc_report_stock
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.report_inventory
+msgid ""
+"<strong>\n"
+"                                <b>Gloss:</b>\n"
+"                            </strong>"
+msgstr ""
+"<strong>\n"
+"                                <b>Glosa:</b>\n"
+"                            </strong>"
+
+#. module: btc_report_stock
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.report_inventory
+msgid ""
+"<strong>\n"
+"                                <b>Origin Warehouse:</b>\n"
+"                            </strong>"
+msgstr ""
+"<strong>\n"
+"                                <b>Almacén de origen:</b>\n"
+"                            </strong>"
+
+#. module: btc_report_stock
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.rp_stock_product_report_btc_view
+msgid "<strong>Brand</strong>"
+msgstr "<strong>Marca</strong>"
+
+#. module: btc_report_stock
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.report_inventory
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.rp_product_margin_report_btc_view
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.rp_sale_margin_report_btc_view
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.rp_stock_product_report_btc_view
+msgid "<strong>Code</strong>"
+msgstr "<strong>Código</strong>"
+
+#. module: btc_report_stock
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.rp_product_margin_report_btc_view
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.rp_sale_margin_report_btc_view
+msgid "<strong>Cost</strong>"
+msgstr "<strong>Costo</strong>"
+
+#. module: btc_report_stock
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.report_inventory
+msgid "<strong>Counted Quantity</strong>"
+msgstr "<strong>Cantidad Contada</strong>"
+
+#. module: btc_report_stock
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.rp_sale_margin_report_btc_view
+msgid "<strong>Customer</strong>"
+msgstr "<strong>Cliente</strong>"
+
+#. module: btc_report_stock
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.rp_product_margin_report_btc_view
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.rp_sale_margin_report_btc_view
+msgid "<strong>Date</strong>"
+msgstr "<strong>Fecha</strong>"
+
+#. module: btc_report_stock
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.report_picking
+msgid "<strong>Delivery by: </strong>"
+msgstr "<strong>Entregado por: </strong>"
+
+#. module: btc_report_stock
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.rp_stock_product_report_btc_view
+msgid "<strong>Description</strong>"
+msgstr "<strong>Descripción</strong>"
+
+#. module: btc_report_stock
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.report_picking
+msgid "<strong>Elaborated by: </strong>"
+msgstr "<strong>Elaborado por: </strong>"
+
+#. module: btc_report_stock
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.report_picking
+msgid "<strong>Expiration Date</strong>"
+msgstr "<strong>Fecha de caducidad</strong>"
+
+#. module: btc_report_stock
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.report_picking
+msgid "<strong>From</strong>"
+msgstr "<strong>Desde</strong>"
+
+#. module: btc_report_stock
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.rp_product_margin_report_btc_view
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.rp_sale_margin_report_btc_view
+msgid "<strong>IT</strong>"
+msgstr ""
+
+#. module: btc_report_stock
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.rp_product_margin_report_btc_view
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.rp_sale_margin_report_btc_view
+msgid "<strong>IVA</strong>"
+msgstr ""
+
+#. module: btc_report_stock
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.report_inventory
+msgid "<strong>Location</strong>"
+msgstr "<strong>Localización</strong>"
+
+#. module: btc_report_stock
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.report_picking
+msgid "<strong>Lot/Serial Number</strong>"
+msgstr "<strong>Número de Lote/Serie</strong>"
+
+#. module: btc_report_stock
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.rp_sale_margin_report_btc_view
+msgid "<strong>Nro Inv.</strong>"
+msgstr "<strong>Nro Fact.</strong>"
+
+#. module: btc_report_stock
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.report_inventory
+msgid "<strong>On Hand Quantity</strong>"
+msgstr "<strong>Cantidad a mano</strong>"
+
+#. module: btc_report_stock
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.report_picking
+msgid "<strong>Order:</strong>"
+msgstr "<strong>Orden</strong>"
+
+#. module: btc_report_stock
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.rp_product_margin_report_btc_view
+msgid "<strong>Price</strong>"
+msgstr "<strong>Precio</strong>"
+
+#. module: btc_report_stock
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.report_picking
+msgid "<strong>Product Barcode</strong>"
+msgstr "<strong>Código de barras</strong>"
+
+#. module: btc_report_stock
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.report_inventory
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.report_picking
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.rp_product_margin_report_btc_view
+msgid "<strong>Product</strong>"
+msgstr "<strong>Producto</strong>"
+
+#. module: btc_report_stock
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.rp_stock_product_report_btc_view
+msgid "<strong>Qty</strong>"
+msgstr "<strong>Cant</strong>"
+
+#. module: btc_report_stock
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.report_inventory
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.report_picking
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.rp_product_margin_report_btc_view
+msgid "<strong>Quantity</strong>"
+msgstr "<strong>Cantidad</strong>"
+
+#. module: btc_report_stock
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.report_picking
+msgid "<strong>Received by: </strong>"
+msgstr "<strong>Recibido por: </strong>"
+
+#. module: btc_report_stock
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.report_picking
+msgid "<strong>Scheduled Date:</strong>"
+msgstr "<strong>Fecha programada:</strong>"
+
+#. module: btc_report_stock
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.report_picking
+msgid "<strong>Serial Number</strong>"
+msgstr "<strong>Número de serie</strong>"
+
+#. module: btc_report_stock
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.report_picking
+msgid "<strong>Status:</strong>"
+msgstr "<strong>Estado:</strong>"
+
+#. module: btc_report_stock
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.report_picking
+msgid "<strong>To</strong>"
+msgstr "<strong>Hasta</strong>"
+
+#. module: btc_report_stock
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.report_inventory
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.rp_stock_product_report_btc_view
+msgid "<strong>Total Cost</strong>"
+msgstr "<strong>Costo total</strong>"
+
+#. module: btc_report_stock
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.report_inventory
+msgid "<strong>Total Difference</strong>"
+msgstr "<strong>Total Diferencia</strong>"
+
+#. module: btc_report_stock
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.report_inventory
+msgid "<strong>Total Excess</strong>"
+msgstr "<strong>Total Sobrante</strong>"
+
+#. module: btc_report_stock
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.report_inventory
+msgid "<strong>Total Miss</strong>"
+msgstr "<strong>Total Faltante</strong>"
+
+#. module: btc_report_stock
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.rp_product_margin_report_btc_view
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.rp_sale_margin_report_btc_view
+msgid "<strong>Total</strong>"
+msgstr ""
+
+#. module: btc_report_stock
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.report_inventory
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.rp_stock_product_report_btc_view
+msgid "<strong>Unit Cost</strong>"
+msgstr "<strong>Costo Unitario</strong>"
+
+#. module: btc_report_stock
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.rp_product_margin_report_btc_view
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.rp_sale_margin_report_btc_view
+msgid "<strong>Utility</strong>"
+msgstr "<strong>Utilidad</strong>"
+
+#. module: btc_report_stock
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.btc_stock_picking_form_report_inherit_rp
+msgid "Add an internal note that will be printed on the Picking Operations sheet"
+msgstr "Añadir una nota interna que se imprimirá en la hoja de operaciones de picking"
+
+#. module: btc_report_stock
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.report_picking
+msgid "Barcode"
+msgstr "Código de barras"
+
+#. module: btc_report_stock
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_product_product__product_brand_id
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_stock_product_report__product_brand_id
+#: model:ir.model.fields,field_description:btc_report_stock.field_wizard_stock_valuation_rp__product_brand_id
+msgid "Brand"
+msgstr "Marca"
+
+#. module: btc_report_stock
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.wizard_product_margin_rp_form_view
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.wizard_sale_margin_rp_form_view
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.wizard_stock_valuation_rp_form_view
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: btc_report_stock
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_invoice_product_line__company_id
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_product_product__company_id
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_product_product_line__company_id
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_product_product_report__company_id
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_sale_product_report__company_id
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_stock_product_report__company_id
+#: model:ir.model.fields,field_description:btc_report_stock.field_wizard_product_margin_rp__company_id
+#: model:ir.model.fields,field_description:btc_report_stock.field_wizard_sale_margin_rp__company_id
+#: model:ir.model.fields,field_description:btc_report_stock.field_wizard_stock_valuation_rp__company_id
+msgid "Company"
+msgstr "Compañía"
+
+#. module: btc_report_stock
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_invoice_product_line__cost
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_product_product_line__cost
+msgid "Cost"
+msgstr "Costo"
+
+#. module: btc_report_stock
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_invoice_product_line__create_uid
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_product_product__create_uid
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_product_product_line__create_uid
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_product_product_report__create_uid
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_sale_product_report__create_uid
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_stock_product_report__create_uid
+#: model:ir.model.fields,field_description:btc_report_stock.field_wizard_product_margin_rp__create_uid
+#: model:ir.model.fields,field_description:btc_report_stock.field_wizard_sale_margin_rp__create_uid
+#: model:ir.model.fields,field_description:btc_report_stock.field_wizard_stock_valuation_rp__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: btc_report_stock
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_invoice_product_line__create_date
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_product_product__create_date
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_product_product_line__create_date
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_product_product_report__create_date
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_sale_product_report__create_date
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_stock_product_report__create_date
+#: model:ir.model.fields,field_description:btc_report_stock.field_wizard_product_margin_rp__create_date
+#: model:ir.model.fields,field_description:btc_report_stock.field_wizard_sale_margin_rp__create_date
+#: model:ir.model.fields,field_description:btc_report_stock.field_wizard_stock_valuation_rp__create_date
+msgid "Created on"
+msgstr "Creado en"
+
+#. module: btc_report_stock
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_invoice_product_line__date
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_product_product_line__date
+msgid "Date"
+msgstr "Fecha"
+
+#. module: btc_report_stock
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.rp_stock_product_report_btc_view
+msgid "Date Inventory:"
+msgstr "Inventario Fecha:"
+
+#. module: btc_report_stock
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.rp_product_margin_report_btc_view
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.rp_sale_margin_report_btc_view
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.rp_stock_product_report_btc_view
+msgid "Date Issuance:"
+msgstr "Fecha de Emisión:"
+
+#. module: btc_report_stock
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_product_product__default_code
+msgid "Default Code"
+msgstr "Código"
+
+#. module: btc_report_stock
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.report_picking
+msgid "Delivery Note"
+msgstr "Nota de Entrega"
+
+#. module: btc_report_stock
+#: model:ir.model.fields,field_description:btc_report_stock.field_stock_picking__user_revised
+msgid "Delivery by"
+msgstr "Entregado por"
+
+#. module: btc_report_stock
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_invoice_product_line__display_name
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_product_product__display_name
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_product_product_line__display_name
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_product_product_report__display_name
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_sale_product_report__display_name
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_stock_product_report__display_name
+#: model:ir.model.fields,field_description:btc_report_stock.field_stock_picking__display_name
+#: model:ir.model.fields,field_description:btc_report_stock.field_wizard_product_margin_rp__display_name
+#: model:ir.model.fields,field_description:btc_report_stock.field_wizard_sale_margin_rp__display_name
+#: model:ir.model.fields,field_description:btc_report_stock.field_wizard_stock_valuation_rp__display_name
+msgid "Display Name"
+msgstr "Nombre mostrado"
+
+#. module: btc_report_stock
+#: model:ir.model.fields,field_description:btc_report_stock.field_stock_picking__user_elaborated
+msgid "Elaborated by"
+msgstr "Elaborado por"
+
+#. module: btc_report_stock
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_product_product_report__end_date
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_sale_product_report__end_date
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_stock_product_report__end_date
+#: model:ir.model.fields,field_description:btc_report_stock.field_wizard_product_margin_rp__end_date
+#: model:ir.model.fields,field_description:btc_report_stock.field_wizard_sale_margin_rp__end_date
+#: model:ir.model.fields,field_description:btc_report_stock.field_wizard_stock_valuation_rp__end_date
+msgid "End Date"
+msgstr "Fecha Final"
+
+#. module: btc_report_stock
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.report_picking
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.rp_product_margin_report_btc_view
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.rp_sale_margin_report_btc_view
+msgid "From"
+msgstr "Desde"
+
+#. module: btc_report_stock
+#: model:ir.model,name:btc_report_stock.model_wizard_product_margin_rp
+#: model:ir.model,name:btc_report_stock.model_wizard_sale_margin_rp
+msgid "Get Sale Margin Report"
+msgstr "Informe de margen de venta de Obtener"
+
+#. module: btc_report_stock
+#: model:ir.model,name:btc_report_stock.model_wizard_stock_valuation_rp
+msgid "Get Stock Valuation Report"
+msgstr "Obtener informe de valoración de acciones"
+
+#. module: btc_report_stock
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.rp_product_margin_report_btc_view
+msgid "Gross Margin on Product Sales"
+msgstr "Margen de Ventas Bruta de Productos"
+
+#. module: btc_report_stock
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.rp_sale_margin_report_btc_view
+msgid "Gross Sales Margin"
+msgstr "Margen por Ventas Bruta"
+
+#. module: btc_report_stock
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.report_picking
+msgid "Handover note"
+msgstr "Nota de Traspaso"
+
+#. module: btc_report_stock
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_invoice_product_line__id
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_product_product__id
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_product_product_line__id
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_product_product_report__id
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_sale_product_report__id
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_stock_product_report__id
+#: model:ir.model.fields,field_description:btc_report_stock.field_stock_picking__id
+#: model:ir.model.fields,field_description:btc_report_stock.field_wizard_product_margin_rp__id
+#: model:ir.model.fields,field_description:btc_report_stock.field_wizard_sale_margin_rp__id
+#: model:ir.model.fields,field_description:btc_report_stock.field_wizard_stock_valuation_rp__id
+msgid "ID"
+msgstr "Id"
+
+#. module: btc_report_stock
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.report_inventory
+msgid "Inventory Adjustment"
+msgstr "Ajuste de Inventario"
+
+#. module: btc_report_stock
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_stock_product_report__to_date
+#: model:ir.model.fields,field_description:btc_report_stock.field_wizard_stock_valuation_rp__to_date
+msgid "Inventory to Date"
+msgstr "Inventario a Fecha"
+
+#. module: btc_report_stock
+#: model:ir.model,name:btc_report_stock.model_rp_invoice_product_line
+msgid "Invoice Product"
+msgstr "Producto de la factura"
+
+#. module: btc_report_stock
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_invoice_product_line__is_invoice
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_product_product_line__is_invoice
+msgid "Is Invoice"
+msgstr "Es Factura"
+
+#. module: btc_report_stock
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_invoice_product_line__it
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_product_product_line__it
+msgid "It"
+msgstr ""
+
+#. module: btc_report_stock
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_invoice_product_line__iva
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_product_product_line__iva
+msgid "Iva"
+msgstr ""
+
+#. module: btc_report_stock
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_invoice_product_line____last_update
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_product_product____last_update
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_product_product_line____last_update
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_product_product_report____last_update
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_sale_product_report____last_update
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_stock_product_report____last_update
+#: model:ir.model.fields,field_description:btc_report_stock.field_stock_picking____last_update
+#: model:ir.model.fields,field_description:btc_report_stock.field_wizard_product_margin_rp____last_update
+#: model:ir.model.fields,field_description:btc_report_stock.field_wizard_sale_margin_rp____last_update
+#: model:ir.model.fields,field_description:btc_report_stock.field_wizard_stock_valuation_rp____last_update
+msgid "Last Modified on"
+msgstr "Última modificación el"
+
+#. module: btc_report_stock
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_invoice_product_line__write_uid
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_product_product__write_uid
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_product_product_line__write_uid
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_product_product_report__write_uid
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_sale_product_report__write_uid
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_stock_product_report__write_uid
+#: model:ir.model.fields,field_description:btc_report_stock.field_wizard_product_margin_rp__write_uid
+#: model:ir.model.fields,field_description:btc_report_stock.field_wizard_sale_margin_rp__write_uid
+#: model:ir.model.fields,field_description:btc_report_stock.field_wizard_stock_valuation_rp__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: btc_report_stock
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_invoice_product_line__write_date
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_product_product__write_date
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_product_product_line__write_date
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_product_product_report__write_date
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_sale_product_report__write_date
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_stock_product_report__write_date
+#: model:ir.model.fields,field_description:btc_report_stock.field_wizard_product_margin_rp__write_date
+#: model:ir.model.fields,field_description:btc_report_stock.field_wizard_sale_margin_rp__write_date
+#: model:ir.model.fields,field_description:btc_report_stock.field_wizard_stock_valuation_rp__write_date
+msgid "Last Updated on"
+msgstr "Última actualización en"
+
+#. module: btc_report_stock
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.rp_sale_margin_report_btc_view
+msgid "Margin on Net Sales"
+msgstr "Margen por Ventas Neta"
+
+#. module: btc_report_stock
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_invoice_product_line__move_id
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_product_product_line__move_id
+msgid "Move"
+msgstr "Movimiento"
+
+#. module: btc_report_stock
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_product_product__name
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_stock_product_report__name
+msgid "Name"
+msgstr "Nombre"
+
+#. module: btc_report_stock
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.rp_product_margin_report_btc_view
+msgid "Net Product Sales Margin"
+msgstr "Margen de Ventas Neta de Productos"
+
+#. module: btc_report_stock
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.btc_stock_picking_form_report_inherit_rp
+msgid "Observation"
+msgstr "Observación"
+
+#. module: btc_report_stock
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.report_picking
+msgid "Package"
+msgstr "Paquete"
+
+#. module: btc_report_stock
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.rp_product_margin_report_btc_view
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.rp_sale_margin_report_btc_view
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.rp_stock_product_report_btc_view
+msgid "Page: <span class=\"page\"/> / <span class=\"topage\"/>"
+msgstr "Página: <span class=\"page\"/> / <span class=\"topage\"/>"
+
+#. module: btc_report_stock
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_invoice_product_line__partner_id
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_product_product_line__partner_id
+#: model:ir.model.fields,field_description:btc_report_stock.field_wizard_product_margin_rp__partner_id
+#: model:ir.model.fields,field_description:btc_report_stock.field_wizard_sale_margin_rp__partner_id
+#: model:ir.model.fields,field_description:btc_report_stock.field_wizard_stock_valuation_rp__partner_id
+msgid "Partner"
+msgstr "Empresa"
+
+#. module: btc_report_stock
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_product_product_line__price_unit
+msgid "Price Unit"
+msgstr "Precio Unitario"
+
+#. module: btc_report_stock
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.wizard_product_margin_rp_form_view
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.wizard_sale_margin_rp_form_view
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.wizard_stock_valuation_rp_form_view
+msgid "Print Pdf"
+msgstr "Imprimir PDF"
+
+#. module: btc_report_stock
+#: model:ir.actions.report,name:btc_report_stock.stock_product_report_btc_xlsx
+msgid "Print to XLSX"
+msgstr "Imprimir Excel"
+
+#. module: btc_report_stock
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_invoice_product_line__product_id
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_product_product_line__product_id
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_product_product_report__product_ids
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_sale_product_report__product_ids
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_stock_product_report__product_ids
+#: model:ir.model.fields,field_description:btc_report_stock.field_wizard_stock_valuation_rp__product_ids
+msgid "Product"
+msgstr "Producto"
+
+#. module: btc_report_stock
+#: model:ir.actions.act_window,name:btc_report_stock.act_wizard_product_margin_rp
+#: model:ir.ui.menu,name:btc_report_stock.menu_wizard_product_margin_rp
+msgid "Product Margin Report"
+msgstr "Reporte Margen Ventas de Producto"
+
+#. module: btc_report_stock
+#: model:ir.model,name:btc_report_stock.model_rp_product_product
+#: model:ir.model,name:btc_report_stock.model_rp_product_product_line
+msgid "Product Product"
+msgstr "Producto Producto"
+
+#. module: btc_report_stock
+#: model:ir.actions.report,name:btc_report_stock.product_margin_report_btc
+msgid "Product Product Margin"
+msgstr "Margen del producto"
+
+#. module: btc_report_stock
+#: model:ir.model,name:btc_report_stock.model_rp_product_product_report
+msgid "Product Product Report"
+msgstr "Informe del producto"
+
+#. module: btc_report_stock
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_invoice_product_line__qty
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_product_product_line__qty
+msgid "Qty"
+msgstr "Cant"
+
+#. module: btc_report_stock
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_product_product__qty_available
+msgid "Qty Available"
+msgstr "Cantidad disponible"
+
+#. module: btc_report_stock
+#: model:ir.ui.menu,name:btc_report_stock.menu_wizard_stock_valuation_rp
+msgid "Report Stock Valuation"
+msgstr "Generar informe de valoración de existencias"
+
+#. module: btc_report_stock
+#: model:ir.actions.act_window,name:btc_report_stock.act_wizard_sale_margin_rp
+#: model:ir.ui.menu,name:btc_report_stock.menu_wizard_sale_margin_rp
+msgid "Sale Margin Report"
+msgstr "Reporte Margen Ventas"
+
+#. module: btc_report_stock
+#: model:ir.actions.report,name:btc_report_stock.sale_margin_report_btc
+msgid "Sale Product Margin"
+msgstr ""
+
+#. module: btc_report_stock
+#: model:ir.model,name:btc_report_stock.model_rp_sale_product_report
+msgid "Sale Product Report"
+msgstr ""
+
+#. module: btc_report_stock
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_stock_product_report__show_forecast
+#: model:ir.model.fields,field_description:btc_report_stock.field_wizard_stock_valuation_rp__show_forecast
+msgid "Show Forecast"
+msgstr "Mostrar Pronóstico"
+
+#. module: btc_report_stock
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_product_product_report__show_receipt
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_sale_product_report__show_receipt
+#: model:ir.model.fields,field_description:btc_report_stock.field_wizard_product_margin_rp__show_receipt
+#: model:ir.model.fields,field_description:btc_report_stock.field_wizard_sale_margin_rp__show_receipt
+msgid "Show Receipt"
+msgstr "Mostrar recibo"
+
+#. module: btc_report_stock
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_product_product_report__show_tax
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_sale_product_report__show_tax
+#: model:ir.model.fields,field_description:btc_report_stock.field_wizard_product_margin_rp__show_tax
+#: model:ir.model.fields,field_description:btc_report_stock.field_wizard_sale_margin_rp__show_tax
+msgid "Show Taxes"
+msgstr "Mostrar Impuestos"
+
+#. module: btc_report_stock
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_invoice_product_line__smart_search
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_product_product__smart_search
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_product_product_line__smart_search
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_product_product_report__smart_search
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_sale_product_report__smart_search
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_stock_product_report__smart_search
+#: model:ir.model.fields,field_description:btc_report_stock.field_stock_picking__smart_search
+#: model:ir.model.fields,field_description:btc_report_stock.field_wizard_product_margin_rp__smart_search
+#: model:ir.model.fields,field_description:btc_report_stock.field_wizard_sale_margin_rp__smart_search
+#: model:ir.model.fields,field_description:btc_report_stock.field_wizard_stock_valuation_rp__smart_search
+msgid "Smart Search"
+msgstr "Busqueda inteligente"
+
+#. module: btc_report_stock
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_product_product__standard_price
+msgid "Standard Price"
+msgstr "Precio estándar"
+
+#. module: btc_report_stock
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_product_product_report__start_date
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_sale_product_report__start_date
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_stock_product_report__start_date
+#: model:ir.model.fields,field_description:btc_report_stock.field_wizard_product_margin_rp__start_date
+#: model:ir.model.fields,field_description:btc_report_stock.field_wizard_sale_margin_rp__start_date
+#: model:ir.model.fields,field_description:btc_report_stock.field_wizard_stock_valuation_rp__start_date
+msgid "Start Date"
+msgstr "Fecha Inicio"
+
+#. module: btc_report_stock
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.rp_stock_product_report_btc_view
+msgid "Stock Forecast Product Report"
+msgstr "Informe de Producto de Pronóstico de Stock"
+
+#. module: btc_report_stock
+#: model:ir.model,name:btc_report_stock.model_rp_stock_product_report
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.rp_stock_product_report_btc_view
+msgid "Stock Product Report"
+msgstr "Informe de producto en stock"
+
+#. module: btc_report_stock
+#: model:ir.actions.report,name:btc_report_stock.stock_product_report_btc
+msgid "Stock Product Valuation"
+msgstr "Valoración de productos en stock"
+
+#. module: btc_report_stock
+#: model:ir.actions.act_window,name:btc_report_stock.act_wizard_stock_valuation_rp
+msgid "Stock Valuation Report"
+msgstr "Informe de valoración de acciones"
+
+#. module: btc_report_stock
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.rp_product_margin_report_btc_view
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.rp_sale_margin_report_btc_view
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.rp_stock_product_report_btc_view
+msgid "TOTAL"
+msgstr ""
+
+#. module: btc_report_stock
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.report_picking
+msgid "To"
+msgstr "Hasta"
+
+#. module: btc_report_stock
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_invoice_product_line__total
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_product_product_line__total
+msgid "Total"
+msgstr ""
+
+#. module: btc_report_stock
+#: model:ir.model,name:btc_report_stock.model_stock_picking
+msgid "Transfer"
+msgstr "Transferir"
+
+#. module: btc_report_stock
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_invoice_product_line__utility
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_product_product_line__utility
+msgid "Utility"
+msgstr "Utilidad"
+
+#. module: btc_report_stock
+#: model:ir.model.fields,field_description:btc_report_stock.field_rp_product_product__virtual_available
+msgid "Virtual Available"
+msgstr "Pronosticado"
+
+#. module: btc_report_stock
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.wizard_product_margin_rp_form_view
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.wizard_sale_margin_rp_form_view
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.wizard_stock_valuation_rp_form_view
+msgid "or"
+msgstr "o"
+
+#. module: btc_report_stock
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.rp_product_margin_report_btc_view
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.rp_sale_margin_report_btc_view
+msgid "to"
+msgstr "al"
+
+#. module: btc_report_stock
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.wizard_product_margin_rp_form_view
+msgid "wizard Product Margin Report"
+msgstr ""
+
+#. module: btc_report_stock
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.wizard_sale_margin_rp_form_view
+msgid "wizard Sale Margin Report"
+msgstr ""
+
+#. module: btc_report_stock
+#: model_terms:ir.ui.view,arch_db:btc_report_stock.wizard_stock_valuation_rp_form_view
+msgid "wizard Stock Valuation Report"
+msgstr "informe de valoración de acciones del asistente"

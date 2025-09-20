@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+		<record id="stock_product_report_btc" model="ir.actions.report">
+			<field name="name">Stock Product Valuation</field>
+			<field name="model">rp.stock.product.report</field>
+			<field name="report_type">qweb-pdf</field>
+			<field name="report_name">btc_report_stock.rp_stock_product_report_btc</field>
+			<field name="report_file">btc_report_stock.rp_stock_product_report_btc</field>
+			<field name="print_report_name">'Stock Product Valuation Report'</field>
+			<field name="binding_type">report</field>
+			<field name="paperformat_id" ref="btc_report_stock.rp_btc_report_stock_product_format"/>
+		</record>
+
+		<record id="stock_product_report_btc_xlsx" model="ir.actions.report">
+            <field name="name">Print to XLSX</field>
+            <field name="model">product.template</field>
+            <field name="report_type">xlsx</field>
+            <field name="report_name">report_xlsx.rp_invoice_open_xlsx</field>
+            <field name="report_file">Reporte de Cuentas por Cobrar</field>
+        </record>
+
+		<record id="sale_margin_report_btc" model="ir.actions.report">
+			<field name="name">Sale Product Margin</field>
+			<field name="model">rp.sale.product.report</field>
+			<field name="report_type">qweb-pdf</field>
+			<field name="report_name">btc_report_stock.rp_sale_margin_report_btc</field>
+			<field name="report_file">btc_report_stock.rp_sale_margin_report_btc</field>
+			<field name="print_report_name">'Sale Margin Report'</field>
+			<field name="binding_type">report</field>
+			<field name="paperformat_id" ref="btc_report_stock.rp_btc_report_stock_product_format"/>
+		</record>
+
+		<record id="sale_margin_report_btc_xlsx" model="ir.actions.report">
+            <field name="name">Print to XLSX</field>
+            <field name="model">rp.sale.product.report</field>
+            <field name="report_type">xlsx</field>
+            <field name="report_name">report_xlsx.rp_sale_margin_xlsx</field>
+            <field name="report_file">Reporte Margen de Ventas</field>
+        </record>
+
+
+		<record id="product_margin_report_btc" model="ir.actions.report">
+			<field name="name">Product Product Margin</field>
+			<field name="model">rp.product.product.report</field>
+			<field name="report_type">qweb-pdf</field>
+			<field name="report_name">btc_report_stock.rp_product_margin_report_btc</field>
+			<field name="report_file">btc_report_stock.rp_product_margin_report_btc</field>
+			<field name="print_report_name">'Product Margin Report'</field>
+			<field name="binding_type">report</field>
+			<field name="paperformat_id" ref="btc_report_stock.rp_btc_report_stock_product_format"/>
+		</record>
+
+		<record id="product_margin_report_btc_xlsx" model="ir.actions.report">
+            <field name="name">Print to XLSX</field>
+            <field name="model">rp.product.product.report</field>
+            <field name="report_type">xlsx</field>
+            <field name="report_name">report_xlsx.rp_product_margin_xlsx</field>
+            <field name="report_file">Reporte Margen Ventas de Producto</field>
+        </record>
+
+
+	</data>
+</odoo>

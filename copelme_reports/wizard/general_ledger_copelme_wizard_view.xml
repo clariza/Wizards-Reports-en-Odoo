@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <data>
+          <record id="general_ledger_copelme_wizard" model="ir.ui.view">
+            <field name="name">General Ledger Copelme</field>
+            <field name="model">general.ledger.copelme.report.w</field>
+            <field name="arch" type="xml">
+                <form>
+                    <div class="row">
+                        <div class="col-8">
+                            <group name="main_info">
+                                <field name="company_id" options="{'no_create': True}" />
+                            </group>
+                        </div>
+                    </div>
+
+                    <group name="date_range">
+                        <field name="date_range_id" class="oe_inline"/>
+                        <field name="date_from" class="oe_inline"/>
+                        <field name="date_to" class="oe_inline"/>
+                        <field name="fy_start_date" invisible="1"/>
+                    </group>
+
+                    <group>
+                        <group name="document_filter">
+                            <field name="document_number_ids" widget="many2many_tags"
+                                   options="{'no_create': True, 'no_open': True}"
+                                   string="Document Numbers"/>
+                            <field name="show_date" string="Show date"/>
+                        </group>
+                        <group>
+                            <field name="show_foreign_currency" string="Show foreign currency"/>
+                            <field name="partner_ids" widget="many2many_tags"
+                                       options="{'no_create': True, 'no_open': True}"
+                                       string="Partner/Provider"/>
+                        </group>
+                    </group>
+
+                    <group name="analytic_branch_row">
+                        <group name="branch_filter" col="2">
+                            <field name="branch_ids" widget="many2many_tags"
+                                   options="{'no_create': True, 'no_open': True}"
+                                   string="Branch"/>
+                        </group>
+                        <group name="analytic_filter" col="2">
+                            <field name="analytic_account_ids" widget="many2many_tags"
+                                   options="{'no_create': True, 'no_open': True}"
+                                   string="Analytic Accounts"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Account Filters">
+                            <group name="account_filter" col="4">
+                                <label for="account_ids" colspan="4"/>
+                                <label for="account_code_from" string="From Account" invisible="1"/>
+                                <div invisible="1">
+                                    <div class="o_row">
+                                        <field name="account_code_from" class="oe_inline" options="{'no_create': True}"/>
+                                        <span class="oe_inline">To</span>
+                                        <field name="account_code_to" class="oe_inline" options="{'no_create': True}"/>
+                                    </div>
+                                </div>
+                                <field name="account_ids" nolabel="1" widget="many2many_tags" options="{'no_create': True}" colspan="4"/>
+                            </group>
+                        </page>
+                    </notebook>
+
+                    <footer>
+                        <button name="button_export_html" string="View" type="object"
+                                default_focus="1" class="oe_highlight"/>
+                        or
+                        <button name="print_report" string="Export PDF" type="object"/>
+                        or
+                        <button name="button_export_xlsx" string="Export XLSX" type="object"/>
+                        or
+                        <button string="Cancel" class="oe_link" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_general_ledger_copelme_wizard" model="ir.actions.act_window">
+            <field name="name">Copelme General Ledger</field>
+            <field name="res_model">general.ledger.copelme.report.w</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="general_ledger_copelme_wizard"/>
+            <field name="target">new</field>
+        </record>
+
+        <menuitem
+            parent="account.menu_finance_reports"
+            action="action_general_ledger_copelme_wizard"
+            id="menu_general_ledger_copelme_wizard"
+            name="Copelme General Ledger"
+            sequence="100"
+        />
+    </data>
+</odoo>

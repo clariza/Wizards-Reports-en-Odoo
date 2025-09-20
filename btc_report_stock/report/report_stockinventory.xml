@@ -1,0 +1,178 @@
+<odoo>
+    <data>
+        <template id="report_inventory" inherit_id="stock.report_inventory">
+            <xpath expr="//div[@class='page']" position="replace">
+
+                <div class="page">
+                    <br/>
+                    <h3 class="text-center">Inventory Adjustment</h3>
+                    <div t-if="o.name">
+                            <strong>
+                                <b>Gloss:</b>
+                            </strong>
+                            <span t-field="o.name" class="m-0"/>
+                    </div>
+                    <div id="informations" class="row mt32 mb32">
+                        <!--<div t-if="o.name" class="col-3 bm-2">
+                            <strong>
+                                <b>Gloss:</b>
+                            </strong>
+                            <span t-field="o.name" class="m-0"/>
+                        </div>-->
+                        <div t-if="o.date" class="col-3 bm-2">
+                            <strong>
+                                <b>Date:</b>
+                            </strong>
+                            <span t-field="o.date" class="m-0" t-options='{"widget": "date"}'/>
+                        </div>
+                    </div>
+                    <div id="informations_v2" class="row mt32 mb32">
+                        <t t-set="locations_header" t-value="o.line_ids.mapped('location_id')"/>
+                        <div t-if="o.name" class="col-6 bm-2">
+                            <strong>
+                                <b>Origin Warehouse:</b>
+                            </strong>
+                            <t t-set="init" t-value="0"/>
+                            <t t-foreach="locations_header" t-as="location_hd">
+                                <t t-if="init==0">
+                                    <t t-esc="location_hd.name" class="m-0"/>
+                                </t>
+                                <t t-if="not init==0">
+                                    <span> , </span>
+                                    <t t-esc="location_hd.name" class="m-0"/>
+                                </t>
+                                <t t-set="init" t-value="init+1"/>
+                            </t>
+                        </div>
+                    </div>
+                    <br/>
+                    <t t-set="locations" t-value="o.line_ids.mapped('location_id')"/>
+                    <t t-set="total_excess" t-value="0"/>
+                    <t t-set="total_miss" t-value="0"/>
+                    <t t-set="Total_difference" t-value="0"/>
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th groups="stock.group_stock_multi_locations">
+                                    <strong>Location</strong>
+                                </th>
+                                <th>
+                                    <strong>Code</strong>
+                                </th>
+                                <th>
+                                    <strong>Product</strong>
+                                </th>
+                                <!--<th groups="stock.group_production_lot"><strong>Lot/Serial Number</strong></th>
+                                <th groups="stock.group_tracking_lot"><strong>Package</strong></th>-->
+                                <th class="text-right">
+                                    <strong>On Hand Quantity</strong>
+                                </th>
+                                <th class="text-right">
+                                    <strong>Counted Quantity</strong>
+                                </th>
+                                <th class="text-right">
+                                    <strong>Quantity</strong>
+                                </th>
+                                <th class="text-right">
+                                    <strong>Unit Cost</strong>
+                                </th>
+                                <th class="text-right">
+                                    <strong>Total Cost</strong>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="locations" t-as="location">
+                                <tr groups="stock.group_stock_multi_locations">
+                                    <td colspan="2">
+                                        <strong t-esc="location.display_name"/>
+                                    </td>
+                                    <td groups="stock.group_production_lot"></td>
+                                    <td groups="stock.group_tracking_lot"></td>
+                                    <td></td>
+                                </tr>
+                                <tr t-foreach="o.line_ids.filtered(lambda line: line.location_id.id == location.id)"
+                                    t-as="line">
+                                    <td groups="stock.group_stock_multi_locations"></td>
+                                    <td>
+                                        <span t-field="line.product_id.default_code"/>
+                                    </td>
+                                    <td>
+                                        <span t-field="line.product_id.name"/>
+                                    </td>
+                                    <!--<td groups="stock.group_production_lot"><span t-field="line.prod_lot_id"/></td>
+                                    <td groups="stock.group_tracking_lot"><span t-field="line.package_id"/></td>-->
+                                    <td class="text-right">
+                                        <span t-field="line.theoretical_qty"/>
+                                        <span t-field="line.product_uom_id" groups="uom.group_uom"/>
+                                    </td>
+                                    <td class="text-right">
+                                        <span t-field="line.product_qty"/>
+                                        <span t-field="line.product_uom_id" groups="uom.group_uom"/>
+                                    </td>
+                                    <t t-set="qty_dif" t-value="line.product_qty - line.theoretical_qty"/>
+                                    <td class="text-right">
+                                        <span t-esc="qty_dif"/>
+                                        <span t-field="line.product_uom_id" groups="uom.group_uom"/>
+                                    </td>
+
+
+                                    <td class="text-right">
+                                        <span t-esc="line.unit_cost"/>
+                                    </td>
+                                    <t t-set="sub_total" t-value="qty_dif * line.unit_cost"/>
+                                    <!--<td class="text-right"><span t-esc="sub_total"/></td>-->
+                                    <td class="text-right">
+                                        <span t-esc="'{0:,.2f}'.format(round(sub_total,2))"/>
+                                    </td>
+                                    <t t-if="sub_total &gt; 0">
+                                        <t t-set="total_excess" t-value="total_excess + sub_total "/>
+                                    </t>
+                                    <t t-if="sub_total &lt; 0">
+                                        <t t-set="total_miss" t-value="total_miss + sub_total "/>
+                                    </t>
+
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+
+                    <div id="total" class="row justify-content-end">
+                        <div class="col-4">
+                            <table class="table table-sm">
+                                <tr class="border-black">
+                                    <td>
+                                        <strong>Total Excess</strong>
+                                    </td>
+                                    <td class="text-right">
+                                        <span t-esc="'{0:,.2f}'.format(round(total_excess,2))"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <strong>Total Miss</strong>
+                                    </td>
+                                    <td class="text-right">
+                                        <span t-esc="'{0:,.2f}'.format(round(total_miss,2))"/>
+                                    </td>
+                                </tr>
+                                <tr class="border-black o_total">
+                                    <td>
+                                        <strong>Total Difference</strong>
+                                    </td>
+                                    <td class="text-right">
+                                        <t t-set="total_diff" t-value="round(total_excess,2) + round(total_miss,2)"/>
+                                        <t t-esc="'{0:,.2f}'.format(round(total_diff,2))"/>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+
+            </xpath>
+        </template>
+
+    </data>
+</odoo>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<odoo>
+
+		<record model="ir.ui.view" id="wizard_sale_margin_rp_form_view">
+			<field name="name">wizard.sale.margin.rp.form</field>
+			<field name="model">wizard.sale.margin.rp</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				<form string="wizard Sale Margin Report">
+					<sheet>
+						<group>
+							<field name="start_date"/>
+							<field name="end_date"/>
+							<field name="show_tax"/>
+							<field name="show_receipt" invisible="1"/>
+						</group>
+						<footer>
+							<button name="generate_report" string="Print Pdf"
+								type="object" class="btn-primary" />
+							<button name="generate_report" string="Print Excel"
+                        		type="object" class="oe_highlight"
+                        		context="{'excel_report':1}"/>
+							or
+							<button class="btn-secondary" special="cancel" string="Cancel" />
+						</footer>
+					</sheet>
+				</form>
+			</field>
+		</record>
+
+		<record model="ir.actions.act_window" id="act_wizard_sale_margin_rp">
+			<field name="name">Sale Margin Report</field>
+            <field name="res_model">wizard.sale.margin.rp</field>
+			<field name="view_mode">form</field>
+			<field name="target">new</field>
+		</record>
+
+		<menuitem id="menu_wizard_sale_margin_rp"
+			name="Sale Margin Report"
+				  parent="account.menu_finance_reports"
+				  groups="base.group_user"
+				  action="act_wizard_sale_margin_rp"
+				  sequence="16"/>
+
+
+</odoo>

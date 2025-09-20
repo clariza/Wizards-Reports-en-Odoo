@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <template id="rp_stock_product_report_btc_view">
+            <t t-call="web.basic_layout">
+                <div class="header">
+                  <div class="row">
+                            <div class="col-6">
+                                     <p>
+                                    </p>
+                                    <div><b> <span t-esc="o.company_id.partner_id.name" style="text-transform: uppercase;" /> </b></div>
+                             </div>
+                  </div>
+                  <div class="row">
+                      <div class="col-3">
+                      </div>
+                      <div class="col-6">
+                          <b>
+                              <h5 t-if="o.show_forecast" style="text-align: center; text-transform: uppercase;">Stock Forecast Product Report</h5>
+                              <h5 t-if="not o.show_forecast" style="text-align: center; text-transform: uppercase;">Stock Product Report</h5>
+                          </b>
+                       </div>
+                      <div class="col-3">
+                      </div>
+                  </div>
+                    Page: <span class="page"/> / <span class="topage"/>
+                    <h6 ><small>Date Issuance: <span t-esc="context_timestamp(datetime.datetime.now()).strftime('%d/%m/%Y %H:%M')"/></small></h6>
+                    <h6 style="text-align: center;"><small>Date Inventory: <span t-esc="context_timestamp(o.to_date).strftime('%d/%m/%Y %H:%M')"/></small></h6>
+                </div>
+                <div class="page" >
+
+                            <table class="table table-sm" style="!important;">
+                                 <thead style="font-size:12px !important;">
+                                    <tr style="text-transform: uppercase;">
+                                        <!--<th style="width: 4% !important;">
+                                            <strong>Category</strong>
+                                        </th>-->
+                                        <th style="text-align: center ; width: 10% !important;">
+                                            <strong>Code</strong>
+                                        </th>
+                                         <th style="text-align: center ; width: 25% !important;">
+                                           <strong>Description</strong>
+                                        </th>
+                                        <th style=" width: 10% !important;">
+                                            <strong>Brand</strong>
+                                        </th>
+
+                                        <th style="text-align: center ; width: 8% !important;">
+                                            <strong>Qty</strong>
+                                        </th>
+                                        <!--<th style="text-align: center ; width: 8% !important;">
+                                            <strong>Forecast</strong>
+                                        </th>-->
+                                        <th style="text-align: center ; width: 10% !important;">
+                                            <strong>Unit Cost</strong>
+                                        </th>
+                                        <th style="text-align: center ; width: 12% !important;">
+                                            <strong>Total Cost</strong>
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody style="font-size:12px !important;">
+                                        <t t-set="total_forecast" t-value="0"/>
+                                        <t t-set="total" t-value="0"/>
+                                              <tr t-foreach="o.product_ids" t-as="line">
+
+                                                  <!--<td style="padding: 1 !important;">
+                                                  </td>-->
+                                                    <td style="padding: 1 !important;">
+                                                        <span t-esc="line.default_code"/>
+                                                    </td>
+                                                    <td style="padding: 1 !important;">
+                                                         <span t-field="line.name"/>
+                                                    </td>
+
+                                                    <td style="padding: 1 !important;">
+                                                        <span t-field="line.product_brand_id"/>
+                                                    </td>
+                                                    <t t-if="o.show_forecast">
+                                                      <td style="text-align: right ; padding: 1 !important;">
+                                                          <!--<span t-field="line.virtual_available"/>-->
+                                                          <span t-esc="'{0:,.2f}'.format(round(line.virtual_available,2))"/>
+                                                      </td>
+                                                    </t>
+                                                    <t t-else="">
+                                                      <td style="text-align: right ; padding: 1 !important;">
+                                                           <!-- <span t-field="line.qty_available"/>-->
+                                                          <span t-esc="'{0:,.2f}'.format(round(line.qty_available,2))"/>
+                                                      </td>
+                                                    </t>
+
+                                                    <td style="text-align: right ; padding: 1 !important;">
+                                                        <!--<span t-field="line.standard_price"/>-->
+                                                        <span t-esc="'{0:,.2f}'.format(round(line.standard_price,2))"/>
+                                                    </td>
+
+                                                    <td style="text-align: right ; padding: 1 !important;">
+                                                        <t t-if="o.show_forecast">
+                                                            <t t-set="sub_total_value_forecast" t-value="line.virtual_available * line.standard_price" />
+                                                            <t t-set="total_forecast" t-value="total_forecast + sub_total_value_forecast"/>
+                                                            <span t-esc="'{0:,.2f}'.format(round(sub_total_value_forecast,2))"/>
+                                                        </t>
+                                                        <t t-else="">
+                                                            <t t-set="sub_total_value" t-value="line.qty_available * line.standard_price" />
+                                                            <t t-set="total" t-value="total + sub_total_value"/>
+                                                            <span t-esc="'{0:,.2f}'.format(round(sub_total_value,2))"/>
+                                                        </t>
+
+                                                    </td>
+                                            </tr>
+                                            <tr>
+                                                <th colspan="5">TOTAL</th>
+                                                <th style="text-align: right; padding: 0 !important;">
+                                                     <strong>
+                                                         <t t-if="o.show_forecast">
+                                                             <t t-esc="'{0:,.2f}'.format(round(total_forecast,2))"/>
+                                                         </t>
+                                                         <t t-else="">
+                                                             <t t-esc="'{0:,.2f}'.format(round(total,2))"/>
+                                                         </t>
+                                                     </strong>
+                                                </th>
+                                            </tr>
+                                </tbody>
+
+                            </table>
+                </div>
+            </t>
+        </template>
+
+        <template id="rp_stock_product_report_btc">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="o">
+                    <t t-call="btc_report_stock.rp_stock_product_report_btc_view" />
+                </t>
+            </t>
+        </template>
+    </data>
+</odoo>

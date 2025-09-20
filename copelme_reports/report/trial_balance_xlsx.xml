@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <report
+        id="report_trial_balance_xlsx"
+        model="trial.balance.copelme.report.wizard"
+        string="Trial Balance XLSX"
+        report_type="xlsx"
+        name="copelme_reports.report_trial_balance_xlsx"
+        file="copelme_reports.report_trial_balance_xlsx"
+        attachment_use="False"
+    />
+</odoo>

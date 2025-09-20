@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_general_ledger_copelme_report_w,access_general_ledger_copelme_report_w,model_general_ledger_copelme_report_w,base.group_user,1,1,1,1
+access_bank_account_balances_report_w,access_bank_account_balances_report_w,model_bank_account_balances_report_w,base.group_user,1,1,1,1
+access_trial_balance_copelme_report_wizard,access_trial_balance_copelme_report_wizard,model_trial_balance_copelme_report_wizard,base.group_user,1,1,1,1

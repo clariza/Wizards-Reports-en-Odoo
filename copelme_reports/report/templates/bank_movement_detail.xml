@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="bank_movement_detail">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="copelme_reports.internal_layout">
+                    <t t-call="copelme_reports.report_bank_movement_detail_base"/>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_bank_movement_detail_base">
+        <t t-set="title">Detalle Diario Movimiento Bancario</t>
+        <t t-set="current_date" t-value="datetime.datetime.now().strftime('%d/%m/%y')"/>
+
+        <div class="page" style="font-family: 'Helvetica Neue', Arial, sans-serif; color: #333;">
+            <t t-if="show_date">
+                <div style="text-align: right; margin-bottom: 0.5rem;">
+                    <span style="font-size: 0.85rem; color: #666;">
+                        <span t-esc="datetime.datetime.now().strftime('%d/%m/%y')"/>
+                    </span>
+                </div>
+            </t>
+
+            <div style="display: flex; justify-content: space-between; margin-bottom: 1rem; border-bottom: 1px solid #e0e0e0; padding-bottom: 0.5rem;">
+                <div style="flex: 1;">
+                    <div style="font-size: 0.9rem; font-weight: 500; margin-bottom: 0.25rem;">
+                        <span t-esc="company_name"/>
+                    </div>
+                    <div style="font-size: 0.8rem; color: #666;">
+                        <span>NIT: <span t-esc="company_vat or 'No disponible'"/></span>
+                    </div>
+                </div>
+
+                <div style="flex: 2; text-align: center;">
+                    <h1 style="font-size: 1.3rem; font-weight: 600; margin: 0 0 0.25rem 0; color: #333;">
+                        <span t-esc="title"/>
+                    </h1>
+                    <div style="font-size: 0.85rem; color: #666;">
+                        <span>Sucu: <span t-esc="branch_id_from"/>-<span t-esc="branch_id_to"/> Peri: <span t-esc="date_from"/> al <span t-esc="date_to"/> Cuen: <span t-esc="account_code_from"/>-<span t-esc="account_code_to"/></span>
+                    </div>
+                </div>
+            </div>
+
+            <t t-set="has_movements" t-value="any(line for line in bank_movement_lines)"/>
+
+            <t t-if="not has_movements">
+                <div style="text-align: center; padding: 1.5rem; background-color: #f9f9f9; border-radius: 4px; margin: 1rem 0;">
+                    <h3 style="color: #666; font-weight: normal;">No se encontraron movimientos bancarios en el período seleccionado</h3>
+                </div>
+            </t>
+
+            <t t-if="has_movements">
+                <table style="width: 100%; border-collapse: collapse; font-size: 0.7rem; margin-top: 0.5rem;">
+                    <thead>
+                        <tr style="background-color: #f9f9f9; border-bottom: 1px solid #ddd;">
+                            <th style="padding: 0.5rem; text-align: left; width: 8%;">Fecha</th>
+                            <th style="padding: 0.5rem; text-align: left; width: 5%;">Ti</th>
+                            <th style="padding: 0.5rem; text-align: left; width: 8%;">Núm.</th>
+                            <th style="padding: 0.5rem; text-align: left; width: 10%;">Referencia</th>
+                            <th style="padding: 0.5rem; text-align: left; width: 20%;">Detalle</th>
+                            <th style="padding: 0.5rem; text-align: right; width: 8%;">Debe Bs</th>
+                            <th style="padding: 0.5rem; text-align: right; width: 8%;">Haber Bs</th>
+                            <th style="padding: 0.5rem; text-align: right; width: 8%;">Saldo Bs</th>
+                            <th style="padding: 0.5rem; text-align: right; width: 8%;">Debe $us</th>
+                            <th style="padding: 0.5rem; text-align: right; width: 8%;">Haber $us</th>
+                            <th style="padding: 0.5rem; text-align: right; width: 8%;">Saldo $us</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr style="border-bottom: 1px solid #eee;">
+                            <td style="padding: 0.5rem; font-weight: 500;">INICIAL</td>
+                            <td style="padding: 0.5rem;"></td>
+                            <td style="padding: 0.5rem;"></td>
+                            <td style="padding: 0.5rem;"></td>
+                            <td style="padding: 0.5rem; font-style: italic; color: #666;">Saldo Inicial</td>
+                            <td style="padding: 0.5rem; text-align: right;">
+                                <span t-esc="'{:,.2f}'.format(init_bal['debit'])"/>
+                            </td>
+                            <td style="padding: 0.5rem; text-align: right;">
+                                <span t-esc="'{:,.2f}'.format(init_bal['credit'])"/>
+                            </td>
+                            <td style="padding: 0.5rem; text-align: right; font-weight: 500;">
+                                <span t-esc="'{:,.2f}'.format(init_bal['balance'])"/>
+                            </td>
+                            <td style="padding: 0.5rem; text-align: right;">
+                                <span t-esc="'{:,.2f}'.format(init_bal['debit'] / usd_rate)"/>
+                            </td>
+                            <td style="padding: 0.5rem; text-align: right;">
+                                <span t-esc="'{:,.2f}'.format(init_bal['credit'] / usd_rate)"/>
+                            </td>
+                            <td style="padding: 0.5rem; text-align: right; font-weight: 500;">
+                                <span t-esc="'{:,.2f}'.format(init_bal['balance'] / usd_rate)"/>
+                            </td>
+                        </tr>
+
+                        <t t-set="balance" t-value="init_bal['balance']"/>
+
+                        <t t-foreach="bank_movement_lines" t-as="line">
+                            <t t-set="balance" t-value="balance + line['debit'] - line['credit']"/>
+
+                            <tr style="border-bottom: 1px solid #f0f0f0;">
+                                <td style="padding: 0.5rem;">
+                                    <span t-esc="line['date'].strftime('%d/%m/%y')"/>
+                                </td>
+                                <td style="padding: 0.5rem;">
+                                    <span t-esc="line['journal_code']"/>
+                                </td>
+                                <td style="padding: 0.5rem;">
+                                    <span t-esc="line['document_number']"/>
+                                </td>
+                                <td style="padding: 0.5rem;">
+                                    <span t-esc="line['ref']"/>
+                                </td>
+                                <td style="padding: 0.5rem;">
+                                    <span t-esc="line['name']"/>
+                                </td>
+                                <td style="padding: 0.5rem; text-align: right;">
+                                    <span t-esc="'{:,.2f}'.format(line['debit'])"/>
+                                </td>
+                                <td style="padding: 0.5rem; text-align: right;">
+                                    <span t-esc="'{:,.2f}'.format(line['credit'])"/>
+                                </td>
+                                <td style="padding: 0.5rem; text-align: right;">
+                                    <span t-esc="'{:,.2f}'.format(balance)"/>
+                                </td>
+                                <td style="padding: 0.5rem; text-align: right;">
+                                    <span t-esc="'{:,.2f}'.format(line['debit'] / usd_rate)"/>
+                                </td>
+                                <td style="padding: 0.5rem; text-align: right;">
+                                    <span t-esc="'{:,.2f}'.format(line['credit'] / usd_rate)"/>
+                                </td>
+                                <td style="padding: 0.5rem; text-align: right;">
+                                    <span t-esc="'{:,.2f}'.format(balance / usd_rate)"/>
+                                </td>
+                            </tr>
+                        </t>
+
+                        <tr style="background-color: #f5f5f5; border-top: 1px solid #ddd; font-weight: 500;">
+                            <td style="padding: 0.5rem;">FINAL</td>
+                            <td style="padding: 0.5rem;"></td>
+                            <td style="padding: 0.5rem;"></td>
+                            <td style="padding: 0.5rem;"></td>
+                            <td style="padding: 0.5rem; font-style: italic; color: #666;">Saldo Final</td>
+                            <td style="padding: 0.5rem; text-align: right;">
+                                <span t-esc="'{:,.2f}'.format(fin_bal['debit'])"/>
+                            </td>
+                            <td style="padding: 0.5rem; text-align: right;">
+                                <span t-esc="'{:,.2f}'.format(fin_bal['credit'])"/>
+                            </td>
+                            <td style="padding: 0.5rem; text-align: right;">
+                                <span t-esc="'{:,.2f}'.format(fin_bal['balance'])"/>
+                            </td>
+                            <td style="padding: 0.5rem; text-align: right;">
+                                <span t-esc="'{:,.2f}'.format(fin_bal['debit'] / usd_rate)"/>
+                            </td>
+                            <td style="padding: 0.5rem; text-align: right;">
+                                <span t-esc="'{:,.2f}'.format(fin_bal['credit'] / usd_rate)"/>
+                            </td>
+                            <td style="padding: 0.5rem; text-align: right;">
+                                <span t-esc="'{:,.2f}'.format(fin_bal['balance'] / usd_rate)"/>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </t>
+        </div>
+    </template>
+</odoo>
